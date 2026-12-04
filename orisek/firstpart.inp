@@ -1,0 +1,6 @@
+! HF sto-3G NEB-TS FREQ PAL7
+%neb
+	NEB_END_XYZFILE "intermidiate.xyz"
+end
+
+*xyzfile 1 1 C6NH7Cl.xyz
