@@ -3,4 +3,4 @@
 	NEB_END_XYZFILE "intermidiate.xyz"
 end
 
-*xyzfile 1 1 C6NH7Cl.xyz
+*xyzfile 1 1 reactant.xyz
