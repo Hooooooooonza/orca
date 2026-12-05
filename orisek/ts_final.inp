@@ -1,0 +1,10 @@
+! B3LYP D3BJ def2-SVP DefGrid3 TightSCF LooseOpt OptTS FREQ PAL7
+
+%geom
+  InHess Read
+  InHessName "ts_freq.hess"
+  MaxStep 0.001
+  MaxIter 20
+end
+
+* xyzfile 1 1 firstpart_NEB-CI_converged.xyz
