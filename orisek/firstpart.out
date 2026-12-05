@@ -174,9 +174,9 @@ interface, adapt or use parts of their codes:
 
 
   ***********************************
-  * Starting time: Sat Dec  5 10:08:56 2026
+  * Starting time: Sat Dec  5 10:35:41 2026
   * Host name:     not-potato
-  * Process ID:    1100177
+  * Process ID:    1120087
   * Working dir.:  /home/conn/calc/orisek
   ***********************************
 
@@ -258,30 +258,30 @@ H      0.026758    -0.400162    -1.880465
 N     -0.162942     0.361893     3.349197 
 H      0.756888     0.314129     3.801096 
 H     -0.817429    -0.266726     3.827819 
-N     -1.745981     2.192141    -2.901695 
-O     -0.691857     2.479543    -3.388768 
-O     -2.814343     1.912801    -2.442551 
+N     -0.012608     3.300000    -3.100000 
+O      1.125000     3.600000    -3.250000 
+O     -1.150000     3.600000    -3.250000 
 
 -----------------------------------------
   PRODUCT (ANGSTROEM)
 -----------------------------------------
-C      0.051141     0.152839    -1.031658 
-C     -1.114770    -0.220539    -0.189690 
-C      1.286033     0.532679    -0.297957 
-H     -2.062656    -0.404767    -0.701177 
-H      2.123990     0.909169    -0.889658 
-C     -1.006555    -0.355541     1.150602 
-C      1.384568     0.394271     1.042712 
-H     -1.866396    -0.662833     1.751442 
-H      2.311972     0.647496     1.562889 
-C      0.247332    -0.063195     1.815879 
-H      0.291508    -0.709358    -1.690696 
-N      0.345121    -0.186604     3.123714 
-H      1.210589     0.026036     3.616562 
-H     -0.443180    -0.492254     3.691427 
-N     -0.339309     1.242218    -2.103676 
-O      0.570024     1.914402    -2.521995 
-O     -1.498681     1.258804    -2.434298 
+C      0.051108     0.153085    -1.031610 
+C     -1.114745    -0.220539    -0.189662 
+C      1.286098     0.532604    -0.297910 
+H     -2.062597    -0.404727    -0.701225 
+H      2.124085     0.908879    -0.889696 
+C     -1.006469    -0.355738     1.150599 
+C      1.384622     0.394026     1.042736 
+H     -1.866259    -0.663234     1.751413 
+H      2.312088     0.647010     1.562928 
+C      0.247348    -0.063253     1.815927 
+H      0.291477    -0.708845    -1.691008 
+N      0.345065    -0.186410     3.123793 
+H      1.210486     0.026408     3.616645 
+H     -0.443292    -0.491914     3.691506 
+N     -0.339384     1.242279    -2.103653 
+O      0.569833     1.914605    -2.521995 
+O     -1.498730     1.258587    -2.434365 
 
 
 
@@ -332,11 +332,11 @@ LBFGS parameters:
 Generation of  the initial path:
 Two fragments detected in initial structure. Preparing initial structure... Done
 Minimize RMSD between reactant and product configurations     .... done
-       RMSD before minimization         ....  0.8913 Bohr
-       RMSD after minimization          ....  0.7113 Bohr
+       RMSD before minimization         ....  0.9743 Bohr
+       RMSD after minimization          ....  0.8542 Bohr
 Performing linear interpolation         ....  done
 Generating initial path 1 out of 129 -> Success!
-Displacement along initial path:              5.0914 Bohr
+Displacement along initial path:              6.1053 Bohr
 Writing initial trajectory to file      ....  firstpart_initial_path_trj.xyz
 
 
@@ -392,7 +392,7 @@ Nucleus-orbit integrals                   ...  NO (   0 nuclei)
 Geometric perturbations                   ... YES (  17 nuclei)
 
 Choice of electric origin   ... Center of mass
-Position of electric origin ... ( -0.5161,  0.7087, -1.1890) 
+Position of electric origin ... ( -0.0084,  0.9847, -1.2395) 
 Choice of magnetic origin   ... GIAO
 Position of magnetic origin ... (  0.0000,  0.0000,  0.0000) 
 
@@ -409,14 +409,14 @@ Number of batches                  ...      1
 BATCH   0: Atoms    0 -   16 ( 51 perturbations)
    => H(core) and overlap derivative integrals     ... done (     0.0 sec)
    => Making and storing internal U-coefficients   ... done (     0.0 sec)
-   => Exact two electron derivative integrals      ... done (     0.2 sec)
+   => Exact two electron derivative integrals      ... done (     0.1 sec)
    => Exact two-electron response operators        ... done (     0.2 sec)
    => Completing and storing right hand sides      ... done (     0.0 sec)
-   => Total time for right hand sides =   0.3 sec
+   => Total time for right hand sides =   0.2 sec
 
-  geometrical perturbations done (  0.3 sec)
+  geometrical perturbations done (  0.2 sec)
 
-Property integrals calculated in   0.3 sec
+Property integrals calculated in   0.2 sec
 
 Maximum memory used throughout the entire PROPINT-calculation: 10.1 MB
 
@@ -454,7 +454,7 @@ Nucleus-orbit integrals                   ...  NO (   0 nuclei)
 Geometric perturbations                   ... YES (  17 nuclei)
 
 Choice of electric origin   ... Center of mass
-Position of electric origin ... ( -0.2878,  0.4797, -1.0266) 
+Position of electric origin ... ( -0.0849,  0.5740, -1.0149) 
 Choice of magnetic origin   ... GIAO
 Position of magnetic origin ... (  0.0000,  0.0000,  0.0000) 
 
@@ -483,13 +483,15 @@ Property integrals calculated in   0.3 sec
 Maximum memory used throughout the entire PROPINT-calculation: 10.2 MB
 Properties of fixed NEB end points:
                Reactant:
-                         E               ....   -483.179311 Eh
-                         RMS(F)          ....      0.001252 Eh/Bohr
-                         MAX(|F|)        ....      0.003058 Eh/Bohr
+                         E               ....   -483.168493 Eh
+                         RMS(F)          ....      0.014877 Eh/Bohr
+                         MAX(|F|)        ....      0.070610 Eh/Bohr
+      Warning: Reactant seems to be less converged than convergence tolerances.
+               You might want to use free end NEB or preopt_ends true.
                Product:
-                         E               ....   -483.296486 Eh
-                         RMS(F)          ....      0.031295 Eh/Bohr
-                         MAX(|F|)        ....      0.121699 Eh/Bohr
+                         E               ....   -483.296477 Eh
+                         RMS(F)          ....      0.031293 Eh/Bohr
+                         MAX(|F|)        ....      0.117280 Eh/Bohr
       Warning: Product seems to be less converged than convergence tolerances.
                You might want to use free end NEB or preopt_ends true.
 
@@ -499,27 +501,12 @@ Starting iterations:
 
 Optim.  Iteration  HEI  E(HEI)-E(0)  max(|Fp|)   RMS(Fp)    dS
 Switch-on CI threshold               0.020000 
-   LBFGS     0      0    0.000000    0.124906   0.019578  5.0914       
-   LBFGS     1      0    0.000000    0.041184   0.007432  5.1392       
-   LBFGS     2      0    0.000000    0.035154   0.006365  5.1708       
-   LBFGS     3      0    0.000000    0.037654   0.007103  5.2669       
-   LBFGS     4      0    0.000000    0.028879   0.004792  5.2471       
-   LBFGS     5      0    0.000000    0.014223   0.003829  5.2554       
-   LBFGS     6      0    0.000000    0.024770   0.004795  5.3367       
-   LBFGS     7      0    0.000000    0.027430   0.004561  5.5300       
-   LBFGS     8      1    0.007365    0.163830   0.010857  5.7047       
-   LBFGS     9      0    0.000000    0.013335   0.002723  5.6870       
-   LBFGS    10      0    0.000000    0.012038   0.002208  5.6805       
-   LBFGS    11      0    0.000000    0.018429   0.002362  5.6636       
-   LBFGS    12      0    0.000000    0.015080   0.001983  5.6600       
-   LBFGS    13      0    0.000000    0.034178   0.004130  5.7122       
-   LBFGS    14      0    0.000000    0.012706   0.001786  5.7354       
-   LBFGS    15      0    0.000000    0.012581   0.001643  5.7922       
-   LBFGS    16      0    0.000000    0.020612   0.002275  5.9362       
-   LBFGS    17      0    0.000000    0.012221   0.002339  6.1049       
-   LBFGS    18      0    0.000000    0.006403   0.001118  6.1057       
-   LBFGS    19      0    0.000000    0.004419   0.000951  6.1080       
-   LBFGS    20      0    0.000000    0.006522   0.000951  6.1418       
-   LBFGS    21      0    0.000000    0.032126   0.002339  6.1855       
-   LBFGS    22      0    0.000000    0.008049   0.000846  6.1778       
-   LBFGS    23      0    0.000000    0.003065   0.000550  6.1860       
+Warning: path is strictly decreasing in energy   LBFGS     0      0    0.000000    0.103684   0.021456  6.1053       
+   LBFGS     1      0    0.000000    0.042357   0.006148  6.1370       
+   LBFGS     2      0    0.000000    0.031940   0.005079  6.1575       
+   LBFGS     3      0    0.000000    0.027836   0.005229  6.2359       
+   LBFGS     4      0    0.000000    0.026188   0.004216  6.2277       
+   LBFGS     5      0    0.000000    0.014572   0.003534  6.2401       
+   LBFGS     6      0    0.000000    0.022091   0.004482  6.3549       
+   LBFGS     7      0    0.000000    0.017593   0.002765  6.3714       
+   LBFGS     8      0    0.000000    0.009411   0.002172  6.3844       

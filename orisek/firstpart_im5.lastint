@@ -53,28 +53,28 @@ Checking pre-screening integrals            ... done (  0.0 sec) Dimension = 37
 Shell pair information
 Shell pair cut-off parameter TPreSel        ...   2.5e-12
 Total number of shell pairs                 ...       703
-Shell pairs after pre-screening             ...       641
+Shell pairs after pre-screening             ...       639
 Total number of primitive shell pairs       ...      6327
-Primitive shell pairs kept                  ...      4229
-          la=0 lb=0:    327 shell pairs
+Primitive shell pairs kept                  ...      4169
+          la=0 lb=0:    325 shell pairs
           la=1 lb=0:    259 shell pairs
           la=1 lb=1:     55 shell pairs
 
 Checking whether 4 symmetric matrices of dimension 57 fit in memory
 :Max Core in MB      =   4096.00
- MB in use           =      1.97
- MB left             =   4094.03
+ MB in use           =      1.96
+ MB left             =   4094.04
  MB needed           =      0.05
  Data fit in memory  = YES
-Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=    482.473002508228 Eh
+Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=    475.808751327905 Eh
 
 Diagonalization of the overlap matrix:
-Smallest eigenvalue                        ... 1.810e-01
+Smallest eigenvalue                        ... 1.776e-01
 Time for diagonalization                   ...    0.001 sec
 Threshold for overlap eigenvalues          ... 1.000e-07
 Number of eigenvalues below threshold      ... 0
-Time for construction of square roots      ...    0.001 sec
-Total time needed                          ...    0.003 sec
+Time for construction of square roots      ...    0.000 sec
+Total time needed                          ...    0.002 sec
 
 -------------------
 DFT GRID GENERATION

@@ -53,28 +53,28 @@ Checking pre-screening integrals            ... done (  0.0 sec) Dimension = 37
 Shell pair information
 Shell pair cut-off parameter TPreSel        ...   2.5e-12
 Total number of shell pairs                 ...       703
-Shell pairs after pre-screening             ...       630
+Shell pairs after pre-screening             ...       613
 Total number of primitive shell pairs       ...      6327
-Primitive shell pairs kept                  ...      4031
-          la=0 lb=0:    320 shell pairs
-          la=1 lb=0:    256 shell pairs
-          la=1 lb=1:     54 shell pairs
+Primitive shell pairs kept                  ...      3915
+          la=0 lb=0:    312 shell pairs
+          la=1 lb=0:    248 shell pairs
+          la=1 lb=1:     53 shell pairs
 
 Checking whether 4 symmetric matrices of dimension 57 fit in memory
 :Max Core in MB      =   4096.00
- MB in use           =      1.93
- MB left             =   4094.07
+ MB in use           =      1.90
+ MB left             =   4094.10
  MB needed           =      0.05
  Data fit in memory  = YES
-Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=    462.516862651471 Eh
+Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=    454.533916154943 Eh
 
 Diagonalization of the overlap matrix:
-Smallest eigenvalue                        ... 1.713e-01
+Smallest eigenvalue                        ... 1.712e-01
 Time for diagonalization                   ...    0.001 sec
 Threshold for overlap eigenvalues          ... 1.000e-07
 Number of eigenvalues below threshold      ... 0
 Time for construction of square roots      ...    0.000 sec
-Total time needed                          ...    0.001 sec
+Total time needed                          ...    0.002 sec
 
 -------------------
 DFT GRID GENERATION
@@ -91,13 +91,3 @@ Partially contracted basis set               ... off
 Rotationally invariant grid construction     ... off
 Angular grids for H and He will be reduced by one unit
 
-Total number of grid points                  ...    83036
-Total number of batches                      ...     1307
-Average number of points per batch           ...       63
-Average number of grid points per atom       ...     4884
-Grids setup in   0.4 sec
-Initializing property integral containers    ... done (  0.0 sec)
-
-SHARK setup successfully completed in   0.4 seconds
-
-Maximum memory used throughout the entire STARTUP-calculation: 27.1 MB
