@@ -1,0 +1,10 @@
+! B3LYP D3BJ def2-SVP DefGrid3 OptTS FREQ PAL7
+
+%geom
+  MaxIter 100
+  Calc_Hess true
+  Recalc_Hess 10
+  MaxStep 0.02
+end
+
+*xyzfile 1 1 firstpart_NEB-CI_converged.xyz

@@ -1,6 +1,16 @@
-! HF sto-3G NEB-TS FREQ PAL7
+! B3LYP D3BJ def2-SVP NEB-TS FREQ PAL7
+
 %neb
-	NEB_END_XYZFILE "intermidiate.xyz"
+  NImages 8
+  Restart_ALLXYZFile "firstpart_MEP.allxyz"
+  NEB_END_XYZFILE "intermidiate.xyz"
+  MaxIter 150
 end
 
-*xyzfile 1 1 reactant.xyz
+%geom
+  MaxIter 300
+  Calc_Hess true
+  Recalc_Hess 20
+end
+
+* xyzfile 1 1 reactant.xyz
