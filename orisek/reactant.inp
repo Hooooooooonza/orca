@@ -1,3 +1,3 @@
-! HF cc-pVDZ opt freq PAL7
+! B3LYP def2-SVP opt freq PAL7 TightSCF
 
-*xyzfile 1 1 reactant.xyz
+*xyzfile 0 1 reactant.xyz

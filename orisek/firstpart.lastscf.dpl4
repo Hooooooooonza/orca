@@ -1,0 +1,231 @@
+-------------------------------------------------------------------------------
+                                 ORCA GUESS
+                   Start orbitals & Density for SCF / CASSCF
+-------------------------------------------------------------------------------
+
+------------
+SCF SETTINGS
+------------
+Hamiltonian:
+ Ab initio Hamiltonian  Method          .... Hartree-Fock(GTOs)
+
+
+General Settings:
+ Integral files         IntName         .... firstpart_im5
+ Hartree-Fock type      HFTyp           .... RHF
+ Total Charge           Charge          ....    1
+ Multiplicity           Mult            ....    1
+ Number of Electrons    NEL             ....   86
+ Basis Dimension        Dim             ....   65
+ Nuclear Repulsion      ENuc            ....    645.4232531934 Eh
+
+Convergence Acceleration:
+ AO-DIIS                CNVDIIS         .... on
+   Start iteration      DIISMaxIt       ....    12
+   Startup error        DIISStart       ....  0.200000
+   # of expansion vecs  DIISMaxEq       ....     5
+   Bias factor          DIISBfac        ....   1.050
+   Max. coefficient     DIISMaxC        ....  10.000
+ MO-DIIS                CNVKDIIS        .... off
+ Trust-Rad. Augm. Hess. CNVTRAH         .... auto
+   Auto Start mean grad. ratio tolernc. ....  1.125000
+   Auto Start start iteration           ....     1
+   Auto Start num. interpolation iter.  ....    10
+   Max. Number of Micro iterations      ....    24
+   Max. Number of Macro iterations      .... Maxiter - #DIIS iter
+   Number of Davidson start vectors     ....     2
+   Converg. threshold    (grad. norm)   ....   1.000e-05
+   Grad. Scal. Fac. for Micro threshold ....   0.100
+   Minimum threshold for Micro iter.    ....   1.000e-02
+   NR start threshold (gradient norm)   ....   1.000e-04
+   Initial trust radius                 ....   0.400
+   Minimum AH scaling param. (alpha)    ....   1.000
+   Maximum AH scaling param. (alpha)    .... 1000.000
+   Quad. conv. algorithm                .... NR
+   White noise on init. David. guess    .... on
+   Maximum white noise                  ....   0.010
+   Pseudo random numbers                .... off
+   Inactive MOs                         .... canonical
+   Orbital update algorithm             .... Taylor
+   Preconditioner                       .... Diag
+   Full preconditioner red. dimension   ....   250
+ SOSCF                 CNVSOSCF           .... on
+   Start iteration     SOSCFMaxIt         ....   150
+   Startup grad/error  SOSCFStart         ....  0.003300
+   Hessian update      SOSCFHessUp        .... L-BFGS
+   Autom. constraints  SOSCFAutoConstrain .... off
+ Level Shifting         CNVShift        .... on
+   Level shift para.    LevelShift      ....    0.2500
+   Turn off err/grad.   ShiftErr        ....    0.0010
+ Zerner damping         CNVZerner       .... off
+ Static damping         CNVDamp         .... on
+   Fraction old density DampFac         ....    0.7000
+   Max. Damping (<1)    DampMax         ....    0.9800
+   Min. Damping (>=0)   DampMin         ....    0.0000
+   Turn off err/grad.   DampErr         ....    0.1000
+
+SCF Procedure:
+ Maximum # iterations   MaxIter         ....   125
+ SCF integral mode      SCFMode         .... Direct
+   Integral package                     .... SHARK and LIBINT hybrid scheme
+ Reset frequency        DirectResetFreq ....    20
+ Integral Threshold     Thresh          ....  2.500e-11 Eh
+ Primitive CutOff       TCut            ....  2.500e-12 Eh
+
+Convergence Tolerance:
+ Convergence Check Mode ConvCheckMode   .... Total+1el-Energy
+ Convergence forced     ConvForced      .... 0
+ Energy Change          TolE            ....  1.000e-08 Eh
+ 1-El. energy change                    ....  1.000e-05 Eh
+ Orbital Gradient       TolG            ....  1.000e-05
+ Orbital Rotation angle TolX            ....  1.000e-05
+ DIIS Error             TolErr          ....  5.000e-07
+
+---------------------
+INITIAL GUESS: MOREAD
+---------------------
+Guess MOs are being read from file: firstpart_im5.ges
+Input geometry compatible with but different from current geometry
+Input basis set matches current basis set (good)
+Occupation numbers will be reassigned to an Aufbau configuration
+MOs were renormalized
+MOs were reorthogonalized (Cholesky)
+                      ------------------
+                      INITIAL GUESS DONE (   0.0 sec)
+                      ------------------
+             **** ENERGY FILE WAS UPDATED (firstpart_im5.en.tmp) ****
+Finished Guess after   0.0 sec
+Maximum memory used throughout the entire GUESS-calculation: 4.1 MB
+
+-------------------------------------------------------------------------------------------
+                                      ORCA LEAN-SCF
+                              memory conserving SCF solver
+-------------------------------------------------------------------------------------------
+
+----------------------------------------D-I-I-S--------------------------------------------
+Iteration    Energy (Eh)           Delta-E    RMSDP     MaxDP     DIISErr   Damp  Time(sec)
+-------------------------------------------------------------------------------------------
+               ***  Starting incremental Fock matrix formation  ***
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER   7 CYCLES          *
+               *****************************************************
+
+             **** ENERGY FILE WAS UPDATED (firstpart_im5.en.tmp) ****
+
+----------------
+TOTAL SCF ENERGY
+----------------
+
+Total Energy       :       -640.59371250886795 Eh          -17431.44111 eV
+
+Components:
+Nuclear Repulsion  :        633.94314585624682 Eh           17250.47000 eV
+Electronic Energy  :      -1274.53685836511477 Eh          -34681.91111 eV
+One Electron Energy:      -2128.55045028477207 Eh          -57920.80239 eV
+Two Electron Energy:        854.01359191965730 Eh           23238.89128 eV
+
+Virial components:
+Potential Energy   :      -1262.36331207412422 Eh          -34350.65207 eV
+Kinetic Energy     :        621.76959956525627 Eh           16919.21096 eV
+Virial Ratio       :          2.03027506162536
+
+---------------
+SCF CONVERGENCE
+---------------
+
+  Last Energy change         ...   -7.9281e-06  Tolerance :   1.0000e-08
+  Last MAX-Density change    ...    1.7123e-05  Tolerance :   1.0000e-07
+  Last RMS-Density change    ...    1.2047e-06  Tolerance :   5.0000e-09
+  Last DIIS Error            ...    7.4729e-04  Tolerance :   5.0000e-07
+  Last Orbital Gradient      ...    2.4097e-06  Tolerance :   1.0000e-05
+  Last Orbital Rotation      ...    1.0762e-05  Tolerance :   1.0000e-05
+
+
+----------------
+ORBITAL ENERGIES
+----------------
+
+  NO   OCC          E(Eh)            E(eV) 
+   0   2.0000     -20.999498      -571.4254 
+   1   2.0000     -20.994022      -571.2764 
+   2   2.0000     -20.361816      -554.0732 
+   3   2.0000     -20.359697      -554.0155 
+   4   2.0000     -16.253641      -442.2841 
+   5   2.0000     -15.727828      -427.9760 
+   6   2.0000     -11.220668      -305.3299 
+   7   2.0000     -11.186461      -304.3991 
+   8   2.0000     -11.186017      -304.3870 
+   9   2.0000     -11.183147      -304.3089 
+  10   2.0000     -11.175932      -304.1126 
+  11   2.0000     -11.171473      -303.9912 
+  12   2.0000      -1.970710       -53.6258 
+  13   2.0000      -1.916649       -52.1547 
+  14   2.0000      -1.484673       -40.4000 
+  15   2.0000      -1.350408       -36.7465 
+  16   2.0000      -1.325022       -36.0557 
+  17   2.0000      -1.277027       -34.7497 
+  18   2.0000      -1.162034       -31.6206 
+  19   2.0000      -1.160335       -31.5743 
+  20   2.0000      -1.105430       -30.0803 
+  21   2.0000      -1.099322       -29.9141 
+  22   2.0000      -1.098706       -29.8973 
+  23   2.0000      -1.021047       -27.7841 
+  24   2.0000      -0.932027       -25.3618 
+  25   2.0000      -0.882752       -24.0209 
+  26   2.0000      -0.846174       -23.0256 
+  27   2.0000      -0.825142       -22.4533 
+  28   2.0000      -0.823949       -22.4208 
+  29   2.0000      -0.751780       -20.4570 
+  30   2.0000      -0.730869       -19.8880 
+  31   2.0000      -0.709500       -19.3065 
+  32   2.0000      -0.683314       -18.5939 
+  33   2.0000      -0.672524       -18.3003 
+  34   2.0000      -0.661184       -17.9917 
+  35   2.0000      -0.644877       -17.5480 
+  36   2.0000      -0.593829       -16.1589 
+  37   2.0000      -0.568038       -15.4571 
+  38   2.0000      -0.454965       -12.3802 
+  39   2.0000      -0.454317       -12.3626 
+  40   2.0000      -0.434742       -11.8299 
+  41   2.0000      -0.431976       -11.7547 
+  42   2.0000      -0.368110       -10.0168 
+  43   0.0000      -0.320316        -8.7162 
+  44   0.0000      -0.272056        -7.4030 
+  45   0.0000      -0.124135        -3.3779 
+  46   0.0000       0.058171         1.5829 
+  47   0.0000       0.115369         3.1394 
+  48   0.0000       0.159043         4.3278 
+  49   0.0000       0.336204         9.1486 
+  50   0.0000       0.366290         9.9673 
+  51   0.0000       0.460516        12.5313 
+  52   0.0000       0.500961        13.6319 
+  53   0.0000       0.519500        14.1363 
+*Only the first 10 virtual orbitals were printed.
+-------
+TIMINGS
+-------
+
+Total SCF time: 0 days 0 hours 0 min 2 sec 
+
+Total time                  ....       2.115 sec
+Sum of individual times     ....       1.875 sec  ( 88.6%)
+
+SCF preparation             ....       0.025 sec  (  1.2%)
+Fock matrix formation       ....       1.842 sec  ( 87.1%)
+  Startup                   ....       0.000 sec  (  0.0% of F)
+  Coulomb+Exchange Fock     ....       2.065 sec  (112.1% of F)
+Diagonalization             ....       0.000 sec  (  0.0%)
+Density matrix formation    ....       0.002 sec  (  0.1%)
+Total Energy calculation    ....       0.000 sec  (  0.0%)
+Population analysis         ....       0.000 sec  (  0.0%)
+Orbital Transformation      ....       0.001 sec  (  0.0%)
+Orbital Orthonormalization  ....       0.000 sec  (  0.0%)
+DIIS solution               ....       0.001 sec  (  0.0%)
+SOSCF solution              ....       0.004 sec  (  0.2%)
+Finished LeanSCF after   2.1 sec
+
+Maximum memory used throughout the entire LEANSCF-calculation: 6.4 MB
+[file orca_tools/Tool-IntegralList/qcmatstore.cpp, line 2384]: Error TMatrixContainers::AddMatrixSym - Failed to set FilePointer
+
