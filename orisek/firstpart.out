@@ -174,9 +174,9 @@ interface, adapt or use parts of their codes:
 
 
   ***********************************
-  * Starting time: Sat Dec  5 10:35:41 2026
+  * Starting time: Sat Dec  5 10:41:08 2026
   * Host name:     not-potato
-  * Process ID:    1120087
+  * Process ID:    1122551
   * Working dir.:  /home/conn/calc/orisek
   ***********************************
 
@@ -258,9 +258,9 @@ H      0.026758    -0.400162    -1.880465
 N     -0.162942     0.361893     3.349197 
 H      0.756888     0.314129     3.801096 
 H     -0.817429    -0.266726     3.827819 
-N     -0.012608     3.300000    -3.100000 
-O      1.125000     3.600000    -3.250000 
-O     -1.150000     3.600000    -3.250000 
+N     -0.012608     5.069000    -4.243000 
+O      1.125000     5.369000    -4.393000 
+O     -1.150000     5.369000    -4.393000 
 
 -----------------------------------------
   PRODUCT (ANGSTROEM)
@@ -332,11 +332,11 @@ LBFGS parameters:
 Generation of  the initial path:
 Two fragments detected in initial structure. Preparing initial structure... Done
 Minimize RMSD between reactant and product configurations     .... done
-       RMSD before minimization         ....  0.9743 Bohr
-       RMSD after minimization          ....  0.8542 Bohr
+       RMSD before minimization         ....  0.9919 Bohr
+       RMSD after minimization          ....  0.8826 Bohr
 Performing linear interpolation         ....  done
 Generating initial path 1 out of 129 -> Success!
-Displacement along initial path:              6.1053 Bohr
+Displacement along initial path:              6.3084 Bohr
 Writing initial trajectory to file      ....  firstpart_initial_path_trj.xyz
 
 
@@ -392,7 +392,7 @@ Nucleus-orbit integrals                   ...  NO (   0 nuclei)
 Geometric perturbations                   ... YES (  17 nuclei)
 
 Choice of electric origin   ... Center of mass
-Position of electric origin ... ( -0.0084,  0.9847, -1.2395) 
+Position of electric origin ... ( -0.0048,  0.9523, -1.3247) 
 Choice of magnetic origin   ... GIAO
 Position of magnetic origin ... (  0.0000,  0.0000,  0.0000) 
 
@@ -454,7 +454,7 @@ Nucleus-orbit integrals                   ...  NO (   0 nuclei)
 Geometric perturbations                   ... YES (  17 nuclei)
 
 Choice of electric origin   ... Center of mass
-Position of electric origin ... ( -0.0849,  0.5740, -1.0149) 
+Position of electric origin ... ( -0.0816,  0.5501, -1.0284) 
 Choice of magnetic origin   ... GIAO
 Position of magnetic origin ... (  0.0000,  0.0000,  0.0000) 
 
@@ -483,15 +483,15 @@ Property integrals calculated in   0.3 sec
 Maximum memory used throughout the entire PROPINT-calculation: 10.2 MB
 Properties of fixed NEB end points:
                Reactant:
-                         E               ....   -483.168493 Eh
-                         RMS(F)          ....      0.014877 Eh/Bohr
-                         MAX(|F|)        ....      0.070610 Eh/Bohr
+                         E               ....   -483.167439 Eh
+                         RMS(F)          ....      0.014775 Eh/Bohr
+                         MAX(|F|)        ....      0.070442 Eh/Bohr
       Warning: Reactant seems to be less converged than convergence tolerances.
                You might want to use free end NEB or preopt_ends true.
                Product:
                          E               ....   -483.296477 Eh
                          RMS(F)          ....      0.031293 Eh/Bohr
-                         MAX(|F|)        ....      0.117280 Eh/Bohr
+                         MAX(|F|)        ....      0.117101 Eh/Bohr
       Warning: Product seems to be less converged than convergence tolerances.
                You might want to use free end NEB or preopt_ends true.
 
@@ -501,12 +501,186 @@ Starting iterations:
 
 Optim.  Iteration  HEI  E(HEI)-E(0)  max(|Fp|)   RMS(Fp)    dS
 Switch-on CI threshold               0.020000 
-Warning: path is strictly decreasing in energy   LBFGS     0      0    0.000000    0.103684   0.021456  6.1053       
-   LBFGS     1      0    0.000000    0.042357   0.006148  6.1370       
-   LBFGS     2      0    0.000000    0.031940   0.005079  6.1575       
-   LBFGS     3      0    0.000000    0.027836   0.005229  6.2359       
-   LBFGS     4      0    0.000000    0.026188   0.004216  6.2277       
-   LBFGS     5      0    0.000000    0.014572   0.003534  6.2401       
-   LBFGS     6      0    0.000000    0.022091   0.004482  6.3549       
-   LBFGS     7      0    0.000000    0.017593   0.002765  6.3714       
-   LBFGS     8      0    0.000000    0.009411   0.002172  6.3844       
+Warning: path is strictly decreasing in energy   LBFGS     0      0    0.000000    0.103030   0.021231  6.3084       
+   LBFGS     1      0    0.000000    0.042633   0.006010  6.3388       
+   LBFGS     2      0    0.000000    0.030694   0.004948  6.3587       
+   LBFGS     3      0    0.000000    0.027366   0.005039  6.4357       
+   LBFGS     4      0    0.000000    0.025295   0.004021  6.4287       
+   LBFGS     5      0    0.000000    0.013939   0.003368  6.4408       
+   LBFGS     6      0    0.000000    0.022286   0.004316  6.5587       
+   LBFGS     7      0    0.000000    0.016967   0.002574  6.5734       
+   LBFGS     8      0    0.000000    0.008601   0.001999  6.5851       
+   LBFGS     9      0    0.000000    0.018961   0.002758  6.6353       
+   LBFGS    10      0    0.000000    0.031885   0.003734  6.7452       
+   LBFGS    11      0    0.000000    0.030008   0.003455  6.9658       
+   LBFGS    12      0    0.000000    0.009137   0.001372  6.9634       
+   LBFGS    13      0    0.000000    0.004535   0.000965  6.9660       
+   LBFGS    14      0    0.000000    0.004356   0.000996  6.9811       
+   LBFGS    15      0    0.000000    0.011940   0.001436  7.0132       
+   LBFGS    16      0    0.000000    0.021658   0.001985  7.0908       
+   LBFGS    17      0    0.000000    0.006729   0.001454  7.1514       
+   LBFGS    18      0    0.000000    0.013400   0.001523  7.2359       
+   LBFGS    19      0    0.000000    0.014321   0.001699  7.3817       
+   LBFGS    20      0    0.000000    0.025281   0.003268  7.6118       
+   LBFGS    21      0    0.000000    0.006483   0.001005  7.6114       
+   LBFGS    22      0    0.000000    0.003979   0.000820  7.6127       
+   LBFGS    23      0    0.000000    0.004697   0.000913  7.6245       
+   LBFGS    24      0    0.000000    0.021138   0.001420  7.6454       
+   LBFGS    25      0    0.000000    0.005691   0.000791  7.6644       
+   LBFGS    26      0    0.000000    0.003410   0.000562  7.6680       
+   LBFGS    27      0    0.000000    0.003800   0.000532  7.6767       
+   LBFGS    28      0    0.000000    0.008711   0.000706  7.6936       
+   LBFGS    29      0    0.000000    0.003169   0.000530  7.7173       
+   LBFGS    30      0    0.000000    0.004091   0.000633  7.7557       
+   LBFGS    31      0    0.000000    0.009124   0.000978  7.8695       
+   LBFGS    32      0    0.000000    0.007268   0.001024  8.0018       
+   LBFGS    33      0    0.000000    0.002049   0.000527  7.9932       
+   LBFGS    34      0    0.000000    0.003376   0.000564  8.0041       
+   LBFGS    35      0    0.000000    0.005855   0.000775  8.0437       
+   LBFGS    36      0    0.000000    0.005526   0.000980  8.1712       
+   LBFGS    37      0    0.000000    0.021860   0.001819  8.4217       
+   LBFGS    38      0    0.000000    0.003720   0.000621  8.4193       
+   LBFGS    39      0    0.000000    0.002651   0.000524  8.4175       
+   LBFGS    40      0    0.000000    0.005004   0.000594  8.4028       
+   LBFGS    41      0    0.000000    0.026445   0.001549  8.3948       
+   LBFGS    42      0    0.000000    0.004874   0.000407  8.3962       
+   LBFGS    43      0    0.000000    0.001561   0.000280  8.3941       
+
+                                .--------------------.
+          ----------------------|   NEB convergence  |-------------------------
+          Item                value                   Tolerance       Converged
+          ---------------------------------------------------------------------
+          RMS(Fp)             0.0002801353            0.0100000000      YES
+          MAX(|Fp|)           0.0015608822            0.0200000000      YES
+          ---------------------------------------------------------------------
+
+The elastic band has converged successfully to a MEP in 43 iterations. However, climbing image was never activated!
+
+
+                    *********************H U R R A Y*********************
+                    ***        THE NEB OPTIMIZATION HAS CONVERGED     ***
+                    *****************************************************
+
+
+
+---------------------------------------------------------------
+                         PATH SUMMARY              
+---------------------------------------------------------------
+All forces in Eh/Bohr.
+
+Image Dist.(Ang.)    E(Eh)   dE(kcal/mol)  max(|Fp|)  RMS(Fp)
+  0     0.000    -483.16744      0.00       0.06854   0.01456 <= CI
+  1     0.418    -483.17781     -6.51       0.00111   0.00025
+  2     0.839    -483.17944     -7.53       0.00068   0.00019
+  3     1.249    -483.18442    -10.66       0.00058   0.00019
+  4     1.666    -483.19573    -17.75       0.00041   0.00017
+  5     2.101    -483.21834    -31.94       0.00091   0.00026
+  6     2.578    -483.26625    -62.00       0.00094   0.00032
+  7     3.130    -483.30612    -87.02       0.00156   0.00053
+  8     3.748    -483.31523    -92.74       0.00139   0.00041
+  9     4.442    -483.29648    -80.97       0.11367   0.03115
+
+Straight line distance between images along the path:
+        D( 0- 1) =   0.4179 Ang.
+        D( 1- 2) =   0.4212 Ang.
+        D( 2- 3) =   0.4095 Ang.
+        D( 3- 4) =   0.4170 Ang.
+        D( 4- 5) =   0.4358 Ang.
+        D( 5- 6) =   0.4769 Ang.
+        D( 6- 7) =   0.5516 Ang.
+        D( 7- 8) =   0.6185 Ang.
+        D( 8- 9) =   0.6936 Ang.
+
+---------------------------------------------------------------
+               INFORMATION ABOUT SADDLE POINT     
+---------------------------------------------------------------
+
+Climbing image                            ....  0 
+Energy                                    ....  -483.16743872 Eh
+Max. abs. force                           ....  7.0442e-02 Eh/Bohr
+
+-----------------------------------------
+  SADDLE POINT (ANGSTROEM)
+-----------------------------------------
+C      0.030728    -0.735614    -1.086071 
+C     -1.119437    -1.060043    -0.376553 
+C      1.135430    -0.225217    -0.415333 
+H     -1.981236    -1.467737    -0.891981 
+H      2.039732     0.020539    -0.959565 
+C     -1.167146    -0.884633     0.991142 
+C      1.099412    -0.045952     0.952327 
+H     -2.060079    -1.137919     1.546917 
+H      1.958662     0.348685     1.477926 
+C     -0.053800    -0.378627     1.674287 
+H      0.070094    -0.897452    -2.152692 
+N     -0.119606    -0.135397     3.076970 
+H      0.800224    -0.183161     3.528869 
+H     -0.774093    -0.764016     3.555592 
+N      0.046967     2.315514    -3.540610 
+O      1.184575     2.615514    -3.690610 
+O     -1.090425     2.615514    -3.690610 
+
+-----------------------------------------
+  FORCES (Eh/Bohr)
+-----------------------------------------
+C      0.000479     0.002115    -0.008159 
+C     -0.007229    -0.002421     0.008955 
+C      0.006665     0.002913     0.008064 
+H      0.000215     0.000451    -0.000433 
+H     -0.000396    -0.000218    -0.000171 
+C     -0.008917    -0.003341    -0.008823 
+C      0.008222     0.003339    -0.008181 
+H     -0.000328    -0.000419     0.000284 
+H      0.000383    -0.000196     0.000278 
+C      0.000229     0.003215     0.017652 
+H      0.000185    -0.001147    -0.002851 
+N      0.001825    -0.005287    -0.011762 
+H      0.001497     0.002202     0.001238 
+H     -0.002616     0.000796     0.001282 
+N     -0.000062    -0.005636     0.005136 
+O      0.070290     0.001799    -0.001252 
+O     -0.070442     0.001834    -0.001257 
+
+-----------------------------------------
+  UNIT TANGENT
+-----------------------------------------
+C      0.009720     0.119119    -0.084130 
+C      0.007121     0.103937    -0.084232 
+C      0.017735     0.070297    -0.057208 
+H      0.002878     0.129182    -0.097374 
+H      0.028067     0.060445    -0.044294 
+C      0.004581     0.067067    -0.080917 
+C      0.018554     0.038317    -0.052111 
+H      0.004507     0.048292    -0.089215 
+H      0.029411    -0.003887    -0.039690 
+C      0.012891     0.033566    -0.057844 
+H      0.016535     0.113611    -0.086663 
+N      0.003797     0.020130    -0.060609 
+H     -0.006692     0.007160    -0.040089 
+H     -0.026221     0.048221    -0.064647 
+N     -0.040464     0.105413     0.147069 
+O      0.098437    -0.459975     0.401184 
+O     -0.180856    -0.500895     0.390770 
+ => Unit tangent is an approximation to the TS mode at the saddle point
+No barrier was found. Skipping NEB-TS run here.
+----------
+STATISTICS
+----------
+
+For the individual parts of the NEB, NEB-CI or NEB-TS run:
+
+Number of iterations:
+     NEB                               ... 44  100.0%
+Number of SCF / gradient calculations:
+     NEB                               ... 402  100.0%
+
+----------
+ TIMINGS
+----------
+
+For the individual parts of the NEB, NEB-CI or NEB-TS run:
+
+Total                                  ...      361.195 sec
+NEB                                    ...      361.195 sec  100.0%
+
+[file orca_main/run.cpp, line 1557]: ORCA finished with error return - aborting the run
