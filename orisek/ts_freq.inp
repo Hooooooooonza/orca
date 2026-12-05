@@ -1,0 +1,3 @@
+! B3LYP D3BJ def2-SVP DefGrid3 TightSCF FREQ PAL7
+
+* xyzfile 1 1 firstpart_NEB-CI_converged.xyz
