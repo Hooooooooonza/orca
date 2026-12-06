@@ -1,0 +1,9 @@
+! B3LYP def2-SVP D3BJ DefGrid3 NEB-CI PAL8
+
+%neb
+	NImages 8
+	NEB_END_XYZFILE "product.xyz"
+	MaxIter 150
+end
+
+*xyzfile 1 1 intermidiate-2nd.xyz

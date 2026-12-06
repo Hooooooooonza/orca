@@ -1,0 +1,793 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,          
+            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #          
+            ##       ##  #######   ##           ,######,      #####,      #          
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #          
+             '#######'   ##     ##  '#######'  #'      '#     '####' #    #          
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 6.1.1  -  RELEASE   -
+                                (GIT: $487d211c$)
+                          ($2025-11-21 10:33:24 +0100$)
+                                                                         
+                                  - NO-DMRG VERSION -                    
+                                                                         
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Suceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
+  Pauline Colinet        : FMM embedding                                 
+  Dipayan Datta          : RHF DLPNO-CCSD density                        
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
+  Ingolf Harden          : AUTO-CI MPn and infrastructure                
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
+  Lee Huntington         : MR-EOM, pCC                                   
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT 
+  Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
+  Axel Koslowski         : Symmetry handling                             
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
+  Spencer Leger          : CASSCF response                               
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
+  Dimitrios Pantazis     : SARC Basis sets                               
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
+  Petra Pikulova         : Analytic Raman intensities                    
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
+  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
+  Christoph Reimann      : Effective Core Potentials                     
+  Marius Retegan         : Local ZFS, SOC                                
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
+  Barbara Sandhoefer     : DKH picture change effects                    
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Kantharuban Sivalingam : CASSCF convergence/infrastructure, NEVPT2, NEVPT3, NEVPT4(SD), FIC-MRCI and CEPA variants
+  Bernardo de Souza      : ESD, SOC TD-DFT                               
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
+  Van Anh Tran           : RI-MP2 g-tensors                              
+  Willem Van den Heuvel  : Paramagnetic NMR                              
+  Zikuan Wang            : NOTCH, Electric field optimization            
+  Frank Wennmohs         : Technical directorship and infrastructure     
+  Hang Xu                : AUTO-CI-Response properties                   
+                                                                         
+[FACCTs GmbH]                                                            
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos, 
+  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev                                                    
+                                                                 
+  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,           
+  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids, 
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,   
+  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR                                   
+                                                                         
+[Other institutions]                                                     
+  V. Asgeirsson          : NEB                                           
+  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
+  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED                  
+  Martin Brehm           : Molecular dynamics                            
+  Ronald Cardenas        : ETS/NOCV                                      
+  Martina Colucci        : COVALED                                       
+  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
+  Marvin Friede          : D4 for Fr, Ra, Ac-Lr                          
+  Lars Goerigk           : TD-DFT with DH, B97 family of functionals     
+  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
+  Waldemar Hujo          : DFT-NL                                        
+  H. Jonsson             : NEB                                           
+  Holger Kruse           : gCP                                           
+  Marcel Mueller         : wB97X-3c, vDZP basis set                      
+  Hagen Neugebauer       : wr2SCAN, Native XTB                           
+  Gianluca Regni         : ADLD/ADEX                                     
+  Tobias Risthaus        : pre 6.0 range-separated hybrid DFT and stability analysis
+  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN        
+                                                                         
+We gratefully acknowledge several colleagues who have allowed us to      
+interface, adapt or use parts of their codes:                            
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
+  Ulf Ekstrom                                   : XCFun DFT Library      
+  Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
+  Simon Mueller                                 : openCOSMO-RS                            
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
+  Liviu Ungur et al                             : ANISO software                          
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 7.0.0
+ For citations please refer to: https://libxc.gitlab.io
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Zen SINGLE_THREADED
+        Core in use  :  Zen
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+  ***********************************
+  * Starting time: Sat Dec  5 21:35:55 2026
+  * Host name:     not-potato
+  * Process ID:    1345404
+  * Working dir.:  /home/conn/calc/orisek
+  ***********************************
+
+
+
+***************************************
+The coordinates will be read from file: intermidiate-2nd.xyz
+***************************************
+
+
+Your calculation utilizes the atom-pairwise dispersion correction
+with the Becke-Johnson damping scheme (D3BJ)
+
+
+Your calculation utilizes a Nudged-Elastic-Band implementation
+by V. Ásgeirsson, C. Riplinger & H. Jónsson
+Please cite in your paper:
+Ásgeirsson, V.; Birgisson, B. O.; Bjornsson, R.; Becker, U.; Neese, F.; Riplinger, R.;
+Jónsson H. J. Chem. Theory Comput. 2021, 17, 4929-4945
+   
+
+Warning: RI is on but no J-basis has been assigned. Assigning Def2/J (nothing to worry about!)
+================================================================================
+
+----- Orbital basis set information -----
+Your calculation utilizes the basis: def2-SVP
+   F. Weigend and R. Ahlrichs, Phys. Chem. Chem. Phys. 7, 3297 (2005).
+
+----- AuxJ basis set information -----
+Your calculation utilizes the auxiliary basis: def2/J
+   H-Rn: F. Weigend, Phys. Chem. Chem. Phys. 8, 1057 (2006).
+   Fr-Lr: K. Eichkorn, F. Weigend, O. Treutler, R. Ahlrichs; Theor. Chem. Acc. 97, 119 (1997).
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+WARNING: Geometry Optimization
+  ===> : Switching off AutoStart
+         For restart on a previous wavefunction, please use MOREAD
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = secondpart.inp
+|  1> ! B3LYP def2-SVP D3BJ DefGrid3 NEB-CI PAL8
+|  2> 
+|  3> %neb
+|  4> 	NImages 8
+|  5> 	NEB_END_XYZFILE "product.xyz"
+|  6> 	MaxIter 150
+|  7> end
+|  8> 
+|  9> *xyzfile 1 1 intermidiate-2nd.xyz
+| 10> 
+| 11>                          ****END OF INPUT****
+================================================================================
+
+
+--------------------------------------------------------------------------------
+                        Nudged Elastic Band Calculation
+--------------------------------------------------------------------------------
+
+Number of images (incl. end points)     ....  10
+Number of intermediate images           ....  8
+Number of optimized images              ....  8
+Optimization of end points before NEB   ....  NO
+Use existing gbw files for MO input     ....  NO
+Number of atoms                         ....  17
+Number of (active) degrees of freedom   ....  51
+Constrained atoms                       ....  None
+
+-----------------------------------------
+  REACTANT (ANGSTROEM)
+-----------------------------------------
+C      0.152043    -0.350025    -1.306675 
+C     -1.173951    -0.338058    -0.680172 
+C      1.316118    -0.039893    -0.470269 
+H     -2.050859    -0.464038    -1.322733 
+H      2.291817     0.056023    -0.956602 
+C     -1.294897    -0.198547     0.683367 
+C      1.174245     0.097402     0.891471 
+H     -2.260231    -0.219064     1.193097 
+H      2.019712     0.294238     1.553727 
+C     -0.122953     0.017437     1.433890 
+H      0.309792    -1.378032    -1.719116 
+N     -0.271331     0.207292     2.924834 
+O      0.755094     0.405156     3.537472 
+O     -1.401138     0.137461     3.356912 
+N      0.178076     0.445005    -2.744225 
+O      1.266423     0.791765    -3.097208 
+O     -0.887958     0.535878    -3.277771 
+
+-----------------------------------------
+  PRODUCT (ANGSTROEM)
+-----------------------------------------
+C      0.183845     0.412673    -1.026991 
+C      0.183823    -0.811365    -0.357634 
+C      0.183820     1.636712    -0.357635 
+H      0.183842    -1.736414    -0.932933 
+H      0.183837     2.561761    -0.932934 
+C      0.183777    -0.811366     1.036074 
+C      0.183776     1.636711     1.036073 
+H      0.183756    -1.736416     1.611371 
+H      0.183757     2.561761     1.611371 
+C      0.183751     0.412673     1.705432 
+H      4.000000     0.000000    -4.000000 
+N      0.183693     0.412674     3.189041 
+O      0.183958     1.496000     3.747049 
+O      0.183945    -0.670653     3.747049 
+N      0.183887     0.412673    -2.510600 
+O      0.183811     1.495999    -3.068609 
+O      0.183812    -0.670653    -3.068610 
+
+
+
+----------------------
+NEB settings
+----------------------
+Method type                             ....  climbing image
+Threshold for climbing image            ....  2.00e-02 Eh/Bohr 
+Free endpoints                          ....  off 
+Tangent type                            ....  improved 
+Number of intermediate images           ....  8 
+Number of images free to move           ....  8 
+Spring type for image distribution      ....  distance between adjacent images 
+Spring constant                         ....  energy weighted (0.0100 -to- 0.1000) Eh/Bohr^2 
+Spring force perp. to the path          ....  none 
+Generation of initial path              ....  image dependent pair potential 
+Initial path via TS guess               ....  off 
+
+Minimization of RMSD: Rotation          ....  always 
+Minimization of RMSD: Translation type  ....  centroid 
+Center fixed to origin                  ....  true 
+Remove external force                   ....  true 
+
+Reparametrization of the path           ....  off 
+Convergence thresholds:
+Convergence monitored for               ....  all images
+Scaling factor                          ....  10.00
+
+Convergence parameters for regular images:
+               Max(|Fp|)                ....  5.00e-03 Eh/Bohr
+               RMS(Fp)                  ....  2.50e-03 Eh/Bohr
+
+Convergence parameters for climbing image:
+               Max(|F|)                 ....  5.00e-04 Eh/Bohr
+               RMS(F)                   ....  2.50e-04 Eh/Bohr
+Optimization method:
+Method                                  ....  L-BFGS
+Max. iterations                         ....  150 
+Step size                               ....  1.00 
+Maximum allowed step size               ....  0.10 Bohr
+
+LBFGS parameters: 
+               Memory                   ....  20 
+               Initial step size        ....  0.0010 
+               Estimate curvature       ....  YES 
+               Reset on maxmove         ....  YES 
+               Reparam. on reset        ....  NO 
+Generation of  the initial path:
+Minimize RMSD between reactant and product configurations     .... done
+       RMSD before minimization         ....  2.3379 Bohr
+       RMSD after minimization          ....  0.9381 Bohr
+Performing linear interpolation         ....  done
+Generating initial path 1 out of 129 -> Success!
+Displacement along initial path:              6.7311 Bohr
+Writing initial trajectory to file      ....  secondpart_initial_path_trj.xyz
+
+
+
+----------------------
+NEB OPTIMIZATION      
+----------------------
+
+Following output files will be written:
+Energy profile during opt. written to    ....  secondpart.interp
+Optimization log-file                    ....  secondpart.NEB.log
+Current trajectory will be written to    ....  secondpart_MEP_trj.xyz
+       and to allxyz file                ....  secondpart_MEP.allxyz
+       and individual images to xyz file ....  secondpart_im{NIm}.xyz
+Trajectory history will be written to    ....  secondpart_MEP_ALL_trj.xyz
+Converged CI will be written to          ....  secondpart_NEB-CI_converged.xyz
+
+Single point energy and gradient calculation of reactant and
+product configurations (have to be performed only once)
+Properties of fixed NEB end points:
+               Reactant:
+                         E               ....   -640.726344 Eh
+                         RMS(F)          ....      0.000258 Eh/Bohr
+                         MAX(|F|)        ....      0.000512 Eh/Bohr
+               Product:
+                         E               ....   -640.567573 Eh
+                         RMS(F)          ....      0.005115 Eh/Bohr
+                         MAX(|F|)        ....      0.017149 Eh/Bohr
+      Warning: Product seems to be less converged than convergence tolerances.
+               You might want to use free end NEB or preopt_ends true.
+
+
+
+Starting iterations:
+
+Optim.  Iteration  HEI  E(HEI)-E(0)  max(|Fp|)   RMS(Fp)    dS
+Switch-on CI threshold               0.020000 
+   LBFGS     0      6    0.167536    0.037426   0.006449  6.7311       
+   LBFGS     1      6    0.165387    0.032151   0.006024  6.7568       
+   LBFGS     2      6    0.163311    0.016149   0.003329  6.7741       
+
+Image  6 will be converted to a climbing image in the next iteration (max(|Fp|) < 0.0200) 
+
+Optim.  Iteration  CI   E(CI)-E(0)   max(|Fp|)   RMS(Fp)    dS     max(|FCI|)   RMS(FCI)
+Convergence thresholds               0.005000   0.002500            0.000500    0.000250 
+   LBFGS     3      6    0.162823    0.011544   0.002125  6.7744    0.005711    0.002580       
+   LBFGS     4      6    0.162884    0.015800   0.002706  6.7970    0.011049    0.004002       
+   LBFGS     5      6    0.162932    0.017691   0.002978  6.8738    0.015437    0.005522       
+   LBFGS     6      6    0.162365    0.008688   0.001843  6.8819    0.007441    0.003525       
+   LBFGS     7      6    0.162178    0.007748   0.001541  6.8891    0.006262    0.002576       
+   LBFGS     8      6    0.162007    0.006151   0.001369  6.9155    0.006757    0.002138       
+   LBFGS     9      6    0.162121    0.020417   0.002362  6.9255    0.010403    0.003719       
+   LBFGS    10      6    0.162043    0.007774   0.001708  6.9391    0.010214    0.003290       
+   LBFGS    11      6    0.161935    0.008395   0.001730  6.9844    0.006616    0.002916       
+   LBFGS    12      6    0.161644    0.006779   0.001253  6.9943    0.004811    0.001713       
+   LBFGS    13      6    0.161627    0.010042   0.001327  7.0050    0.003719    0.001697       
+   LBFGS    14      6    0.161515    0.011565   0.001772  7.0322    0.006369    0.001981       
+   LBFGS    15      6    0.161346    0.021474   0.002333  7.0834    0.006334    0.001475       
+   LBFGS    16      6    0.161270    0.015626   0.001595  7.0830    0.001936    0.000746       
+   LBFGS    17      6    0.161261    0.008922   0.001055  7.0842    0.001750    0.000629       
+   LBFGS    18      6    0.161215    0.004904   0.000938  7.0963    0.002494    0.000791       
+   LBFGS    19      6    0.161165    0.010556   0.001438  7.1169    0.003367    0.000976       
+   LBFGS    20      6    0.161010    0.017527   0.001803  7.1975    0.003564    0.001065       
+   LBFGS    21      6    0.160821    0.018336   0.002078  7.3273    0.003139    0.001060       
+   LBFGS    22      6    0.160807    0.053199   0.004491  7.3378    0.001686    0.000825       
+   LBFGS    23      6    0.160786    0.009061   0.001024  7.3436    0.001474    0.000602       
+   LBFGS    24      6    0.160776    0.004382   0.000766  7.3519    0.001517    0.000493       
+   LBFGS    25      6    0.160752    0.011882   0.001138  7.3665    0.001605    0.000515       
+   LBFGS    26      6    0.160722    0.013101   0.000968  7.3825    0.001592    0.000383       
+   LBFGS    27      6    0.160627    0.013269   0.001274  7.4722    0.001672    0.000663       
+   LBFGS    28      6    0.160587    0.023769   0.001652  7.4679    0.001550    0.000432       
+   LBFGS    29      6    0.160540    0.010754   0.000914  7.4670    0.001536    0.000417       
+   LBFGS    30      6    0.160593    0.003247   0.000621  7.4720    0.001530    0.000469       
+   LBFGS    31      6    0.160568    0.010682   0.000846  7.4823    0.001531    0.000471       
+   LBFGS    32      6    0.160489    0.015311   0.001433  7.5802    0.001615    0.000440       
+   LBFGS    33      6    0.160417    0.023944   0.001853  7.7466    0.001623    0.000661       
+   LBFGS    34      6    0.160419    0.013162   0.001112  7.7424    0.001573    0.000376       
+   LBFGS    35      7    0.160540    0.008084   0.000859  7.7405    0.004389    0.000847       
+   LBFGS    36      7    0.160579    0.018384   0.001419  7.7461    0.004319    0.001219       
+   LBFGS    37      7    0.160557    0.005774   0.000829  7.7733    0.004049    0.001040       
+   LBFGS    38      7    0.160551    0.003729   0.000521  7.7803    0.004136    0.000813       
+   LBFGS    39      7    0.160587    0.004726   0.000566  7.7901    0.004205    0.000924       
+   LBFGS    40      7    0.160681    0.008033   0.000857  7.8090    0.004116    0.001144       
+   LBFGS    41      7    0.160933    0.010950   0.001364  7.8941    0.003566    0.001498       
+   LBFGS    42      7    0.161122    0.025532   0.002007  8.0559    0.004198    0.001178       
+   LBFGS    43      7    0.161099    0.014818   0.001278  8.0441    0.002563    0.000780       
+   LBFGS    44      7    0.161078    0.010152   0.000960  8.0365    0.002554    0.000697       
+   LBFGS    45      7    0.161122    0.012148   0.001022  8.0263    0.002533    0.000718       
+   LBFGS    46      7    0.161135    0.025824   0.001626  8.0368    0.002525    0.000599       
+   LBFGS    47      7    0.161143    0.010649   0.000796  8.0351    0.002530    0.000569       
+   LBFGS    48      7    0.161155    0.006938   0.000601  8.0371    0.002540    0.000592       
+   LBFGS    49      7    0.161198    0.018960   0.001266  8.0526    0.002556    0.000754       
+   LBFGS    50      7    0.161210    0.024132   0.001713  8.0801    0.002578    0.000830       
+   LBFGS    51      7    0.161103    0.023611   0.001803  8.1606    0.002588    0.000792       
+   LBFGS    52      7    0.160853    0.019067   0.001775  8.3143    0.002776    0.000856       
+   LBFGS    53      7    0.160824    0.017258   0.001414  8.3040    0.002813    0.000710       
+   LBFGS    54      7    0.160800    0.010152   0.001131  8.2974    0.002847    0.000734       
+   LBFGS    55      7    0.160673    0.004483   0.000647  8.3107    0.002913    0.000692       
+   LBFGS    56      7    0.160521    0.018429   0.001412  8.4023    0.003055    0.000784       
+   LBFGS    57      7    0.160206    0.013382   0.001423  8.6446    0.003242    0.000769       
+   LBFGS    58      7    0.159820    0.015225   0.001594  8.9475    0.003452    0.000874       
+   LBFGS    59      7    0.159581    0.008171   0.001302  9.0668    0.003623    0.000850       
+   LBFGS    60      7    0.158946    0.022818   0.002102  9.3380    0.003967    0.001145       
+   LBFGS    61      7    0.158914    0.028274   0.002063  9.3059    0.003837    0.000962       
+   LBFGS    62      7    0.158903    0.036004   0.002436  9.2621    0.003803    0.001179       
+   LBFGS    63      7    0.158892    0.018422   0.001496  9.2459    0.003837    0.001071       
+   LBFGS    64      7    0.158813    0.014299   0.001224  9.1732    0.003957    0.000903       
+Warning: path is strictly increasing in energy   LBFGS    65      7    0.158727    0.031891   0.002430  9.1331    0.004085    0.000969       
+   LBFGS    66      7    0.158728    0.013760   0.001360  9.1361    0.004081    0.000926       
+   LBFGS    67      7    0.158685    0.007295   0.000778  9.1316    0.004011    0.000871       
+   LBFGS    68      7    0.158588    0.018177   0.001313  9.1042    0.004012    0.000869       
+Warning: path is strictly increasing in energy   LBFGS    69      7    0.158193    0.030581   0.002358  9.0746    0.004013    0.001098       
+Warning: path is strictly increasing in energy   LBFGS    70      7    0.158164    0.017828   0.001664  9.0757    0.004086    0.000900       
+Warning: path is strictly increasing in energy   LBFGS    71      7    0.158147    0.013762   0.001368  9.0777    0.004109    0.000925       
+   LBFGS    72      7    0.158002    0.008645   0.001804  9.1328    0.004032    0.001257       
+   LBFGS    73      7    0.157818    0.021861   0.002913  9.2213    0.004482    0.001519       
+   LBFGS    74      7    0.157690    0.018250   0.002605  9.2983    0.004302    0.001500       
+   LBFGS    75      7    0.157435    0.014606   0.002356  9.4217    0.003848    0.001096       
+   LBFGS    76      7    0.157394    0.021308   0.002003  9.4209    0.003769    0.000942       
+   LBFGS    77      7    0.157372    0.012609   0.001579  9.4222    0.003736    0.000968       
+Warning: path is strictly increasing in energy   LBFGS    78      7    0.157179    0.012886   0.002037  9.4648    0.003682    0.001081       
+Warning: path is strictly increasing in energy   LBFGS    79      7    0.156998    0.035316   0.002856  9.5278    0.003573    0.000973       
+Warning: path is strictly increasing in energy   LBFGS    80      7    0.156813    0.042577   0.003437  9.6147    0.003517    0.001130       
+Warning: path is strictly increasing in energy   LBFGS    81      7    0.156505    0.049825   0.004224  9.7986    0.003920    0.001371       
+Warning: path is strictly increasing in energy   LBFGS    82      7    0.156462    0.029757   0.003088  9.8009    0.003517    0.000956       
+Warning: path is strictly increasing in energy   LBFGS    83      7    0.156452    0.021090   0.002652  9.8068    0.003522    0.000997       
+Warning: path is strictly increasing in energy   LBFGS    84      7    0.156318    0.022607   0.002618  9.9083    0.003408    0.000963       
+Warning: path is strictly increasing in energy   LBFGS    85      7    0.156277    0.050984   0.005927  10.0005    0.006463    0.001799       
+Warning: path is strictly increasing in energy   LBFGS    86      7    0.156221    0.042769   0.006534  10.1342    0.007419    0.002036       
+Warning: path is strictly increasing in energy   LBFGS    87      7    0.156145    0.040872   0.004753  10.1591    0.003301    0.001147       
+Warning: path is strictly increasing in energy   LBFGS    88      7    0.156123    0.048148   0.004864  10.1960    0.004102    0.001283       
+   LBFGS    89      7    0.156107    0.067073   0.006347  10.3189    0.005893    0.001716       
+   LBFGS    90      7    0.156074    0.074139   0.006689  10.4325    0.005789    0.001704       
+   LBFGS    91      7    0.156127    0.079085   0.008701  10.5773    0.009891    0.002688       
+   LBFGS    92      7    0.156045    0.083381   0.008011  10.7180    0.008052    0.002017       
+   LBFGS    93      7    0.156098    0.085184   0.009286  10.8842    0.011536    0.002878       
+   LBFGS    94      7    0.155968    0.081490   0.007527  11.0576    0.006405    0.001788       
+   LBFGS    95      7    0.156011    0.063193   0.007362  11.2388    0.009352    0.002469       
+   LBFGS    96      7    0.155923    0.032632   0.005082  11.3675    0.006810    0.001720       
+   LBFGS    97      7    0.155884    0.033717   0.003574  11.4360    0.004384    0.001303       
+   LBFGS    98      7    0.155818    0.048243   0.004114  11.5189    0.003643    0.000950       
+   LBFGS    99      7    0.155779    0.034764   0.003099  11.4116    0.003675    0.000942       
+   LBFGS   100      7    0.155735    0.034536   0.003347  11.3906    0.003714    0.000904       
+   LBFGS   101      7    0.155678    0.039095   0.003722  11.3935    0.003786    0.000903       
+   LBFGS   102      7    0.155631    0.062873   0.004829  11.5522    0.003851    0.001024       
+   LBFGS   103      7    0.155596    0.038403   0.003508  11.5462    0.003883    0.000903       
+   LBFGS   104      7    0.155519    0.023799   0.003210  11.5911    0.003967    0.000909       
+   LBFGS   105      7    0.155471    0.024323   0.003693  11.5821    0.004027    0.000954       
+   LBFGS   106      7    0.155413    0.029002   0.003526  11.6336    0.004094    0.000926       
+   LBFGS   107      7    0.155288    0.029252   0.003453  11.7744    0.004224    0.000942       
+   LBFGS   108      7    0.155239    0.025298   0.003208  11.8563    0.004278    0.000965       
+   LBFGS   109      7    0.155192    0.023440   0.002775  11.8899    0.004320    0.000952       
+   LBFGS   110      7    0.154996    0.014944   0.002806  12.0790    0.004529    0.001003       
+   LBFGS   111      7    0.154944    0.015016   0.002906  12.1128    0.004587    0.001048       
+   LBFGS   112      7    0.154841    0.013349   0.002634  12.1624    0.004646    0.001027       
+   LBFGS   113      7    0.154683    0.013404   0.002681  12.3361    0.004839    0.001047       
+   LBFGS   114      7    0.154618    0.015111   0.002161  12.3807    0.004904    0.001062       
+   LBFGS   115      7    0.154537    0.010527   0.001976  12.4256    0.004977    0.001076       
+   LBFGS   116      7    0.154285    0.013155   0.002238  12.5866    0.005211    0.001127       
+   LBFGS   117      7    0.154292    0.010364   0.001972  12.6389    0.005306    0.001158       
+   LBFGS   118      7    0.154063    0.010747   0.002090  12.6923    0.005411    0.001175       
+
+Possible intermediate minimum found at image(s): 3 
+  => have a look at the .interp file.
+  => it is often a good idea to divide the path calculation into smaller fragments. 
+
+   LBFGS   119      7    0.153716    0.016867   0.003207  12.8609    0.005717    0.001249       
+   LBFGS   120      7    0.153686    0.017399   0.002311  12.8695    0.005748    0.001251       
+   LBFGS   121      7    0.153641    0.010569   0.001675  12.8832    0.005785    0.001264       
+   LBFGS   122      7    0.153421    0.010451   0.001808  12.9599    0.005959    0.001304       
+   LBFGS   123      7    0.153063    0.016980   0.003044  13.1110    0.006263    0.001375       
+   LBFGS   124      7    0.152657    0.020289   0.003551  13.2947    0.006605    0.001455       
+   LBFGS   125      7    0.152616    0.019808   0.002675  13.3028    0.006638    0.001458       
+   LBFGS   126      7    0.152584    0.010553   0.001554  13.3167    0.006668    0.001466       
+   LBFGS   127      7    0.152467    0.007492   0.001240  13.3551    0.006754    0.001483       
+   LBFGS   128      7    0.152306    0.011977   0.002087  13.4277    0.006892    0.001512       
+   LBFGS   129      7    0.152057    0.016382   0.002905  13.5532    0.007091    0.001555       
+   LBFGS   130      7    0.152052    0.019040   0.002432  13.5611    0.007077    0.001547       
+   LBFGS   131      7    0.152062    0.012926   0.001699  13.5747    0.007053    0.001546       
+   LBFGS   132      7    0.152097    0.008284   0.001406  13.6455    0.006987    0.001535       
+   LBFGS   133      7    0.152188    0.012924   0.002749  13.7822    0.006875    0.001501       
+   LBFGS   134      7    0.152242    0.018446   0.002459  13.8007    0.006804    0.001485       
+   LBFGS   135      7    0.152292    0.011011   0.001669  13.8252    0.006753    0.001474       
+   LBFGS   136      7    0.152463    0.008137   0.001574  13.9015    0.006582    0.001430       
+   LBFGS   137      7    0.152749    0.013823   0.002508  14.0451    0.006250    0.001365       
+   LBFGS   138      7    0.153089    0.014313   0.002791  14.2408    0.005877    0.001275       
+   LBFGS   139      7    0.153161    0.019243   0.002464  14.2467    0.005804    0.001253       
+   LBFGS   140      7    0.153235    0.011830   0.001723  14.2623    0.005719    0.001241       
+   LBFGS   141      7    0.153488    0.012807   0.001611  14.3513    0.005434    0.001178       
+   LBFGS   142      7    0.153807    0.013254   0.002420  14.4828    0.005095    0.001114       
+   LBFGS   143      7    0.154308    0.018732   0.002996  14.7283    0.004573    0.001015       
+   LBFGS   144      7    0.154321    0.018957   0.002589  14.7394    0.004530    0.000988       
+   LBFGS   145      7    0.154381    0.013539   0.001903  14.7580    0.004465    0.000981       
+   LBFGS   146      7    0.154601    0.010494   0.001466  14.8713    0.004227    0.000954       
+   LBFGS   147      7    0.154822    0.012096   0.002176  14.9906    0.003997    0.000941       
+   LBFGS   148      7    0.155219    0.017371   0.003397  15.2626    0.003576    0.001058       
+   LBFGS   149      7    0.155240    0.016760   0.002519  15.2846    0.003545    0.000807       
+
+                                .--------------------.
+          ----------------------| CI-NEB convergence |-------------------------
+          Item                value                   Tolerance       Converged
+          ---------------------------------------------------------------------
+          RMS(Fp)             0.0025191929            0.0025000000      NO
+          MAX(|Fp|)           0.0167597928            0.0050000000      NO
+          RMS(FCI)            0.0008071868            0.0002500000      NO
+          MAX(|FCI|)          0.0035449249            0.0005000000      NO
+          ---------------------------------------------------------------------
+
+Unable to converge in 150 iterations
+
+---------------------------------------------------------------
+                         PATH SUMMARY              
+---------------------------------------------------------------
+All forces in Eh/Bohr.
+
+Image Dist.(Ang.)    E(Eh)   dE(kcal/mol)  max(|Fp|)  RMS(Fp)
+  0     0.000    -640.72634      0.00       0.00051   0.00026
+  1     1.068    -640.72412      1.40       0.00177   0.00039
+  2     2.170    -640.71786      5.33       0.01676   0.00498
+  3     3.352    -640.77016    -27.49       0.00363   0.00113
+  4     4.744    -640.78056    -34.02       0.01117   0.00306
+  5     5.719    -640.66263     39.98       0.00955   0.00309
+  6     6.578    -640.58910     86.12       0.01371   0.00346
+  7     7.529    -640.57110     97.41       0.00098   0.00028
+  8     7.722    -640.56963     98.34       0.00092   0.00018
+  9     8.088    -640.56757     99.63       0.01708   0.00510 <= CI
+
+Straight line distance between images along the path:
+        D( 0- 1) =   1.0681 Ang.
+        D( 1- 2) =   1.1019 Ang.
+        D( 2- 3) =   1.1817 Ang.
+        D( 3- 4) =   1.3922 Ang.
+        D( 4- 5) =   0.9748 Ang.
+        D( 5- 6) =   0.8597 Ang.
+        D( 6- 7) =   0.9507 Ang.
+        D( 7- 8) =   0.1926 Ang.
+        D( 8- 9) =   0.3666 Ang.
+
+---------------------------------------------------------------
+               INFORMATION ABOUT SADDLE POINT     
+---------------------------------------------------------------
+
+Climbing image                            ....  9 
+Energy                                    ....  -640.56757347 Eh
+Max. abs. force                           ....  1.7149e-02 Eh/Bohr
+
+-----------------------------------------
+  SADDLE POINT (ANGSTROEM)
+-----------------------------------------
+C      0.117680     0.328131    -1.078833 
+C     -1.162402     0.115367    -0.566234 
+C      1.248791     0.416408    -0.266776 
+H     -2.009495     0.055113    -1.248647 
+H      2.223922     0.583661    -0.722878 
+C     -1.317493    -0.014237     0.812839 
+C      1.093700     0.286802     1.112297 
+H     -2.292625    -0.181486     1.268940 
+H      1.940793     0.347057     1.794709 
+C     -0.186383     0.074041     1.624898 
+H      0.549576    -3.217060    -4.368479 
+N     -0.351478    -0.063915     3.092929 
+O      0.653470     0.017130     3.777572 
+O     -1.480541    -0.249288     3.512540 
+N      0.282774     0.466103    -2.546863 
+O      1.411860     0.651303    -2.966489 
+O     -0.722148     0.384870    -3.231522 
+
+-----------------------------------------
+  FORCES (Eh/Bohr)
+-----------------------------------------
+C      0.000530    -0.002103    -0.001157 
+C      0.002977     0.002460    -0.016051 
+C     -0.000847     0.002192    -0.017103 
+H     -0.001500    -0.001204    -0.000095 
+H      0.001682    -0.000756     0.000105 
+C      0.000646     0.001480     0.017149 
+C     -0.003792     0.001103     0.016091 
+H     -0.001404    -0.001398     0.000145 
+H      0.001850    -0.001316     0.000458 
+C     -0.000398    -0.002924     0.000632 
+H     -0.000226    -0.000133    -0.001215 
+N     -0.000594     0.001768    -0.002184 
+O     -0.003325    -0.000293    -0.000179 
+O      0.003745     0.000544     0.000459 
+N      0.005481     0.004475     0.006200 
+O     -0.004687    -0.001666    -0.000624 
+O     -0.000138    -0.002229    -0.002632 
+
+-----------------------------------------
+  UNIT TANGENT
+-----------------------------------------
+C      0.031966    -0.016510    -0.018634 
+C      0.021400    -0.004644    -0.031236 
+C      0.010341     0.037323    -0.016602 
+H      0.014760    -0.072222    -0.022616 
+H      0.033821     0.014702     0.018053 
+C     -0.005750     0.016943     0.022014 
+C     -0.012987     0.011024     0.031262 
+H     -0.021091    -0.014291    -0.012251 
+H      0.008605    -0.063283     0.017687 
+C     -0.018909     0.000783     0.016992 
+H     -0.291998     0.671503     0.007754 
+N     -0.020943     0.044853     0.013312 
+O     -0.037154     0.200440     0.009506 
+O      0.016711    -0.080717     0.020847 
+N      0.084500    -0.171261    -0.012474 
+O      0.038618    -0.000323     0.000491 
+O      0.148110    -0.574320    -0.044105 
+ => Unit tangent is an approximation to the TS mode at the saddle point
+----------
+STATISTICS
+----------
+
+For the individual parts of the NEB, NEB-CI or NEB-TS run:
+
+Number of iterations:
+     NEB                               ... 150  100.0%
+Number of SCF / gradient calculations:
+     NEB                               ... 1482  100.0%
+
+----------
+ TIMINGS
+----------
+
+For the individual parts of the NEB, NEB-CI or NEB-TS run:
+
+Total                                  ...    26524.058 sec
+NEB                                    ...    26524.058 sec  100.0%
+
+
+--------------------------------
+SUGGESTED CITATIONS FOR THIS RUN
+--------------------------------
+
+Below you find a list of papers that are relevant to this ORCA run
+We neither can nor want to force you to cite these papers, but we appreciate if you do
+You receive ORCA, which is the product of decades of hard work by many enthusiastic individuals, for free
+The only thing we kindly ask in return is that you cite our papers,
+We deeply appreciate it, if you show your appreciation for ORCA by not just citing the generic ORCA reference.
+
+Please note that relegating all ORCA citations to the supporting information does *not* help us.
+SI sections are not indexed - citations you put there will not count into any citation statistics
+But we need these citations in order to attract the funding resources that allow us to do what we are doing
+
+Therefore, if you are a happy ORCA user, please consider citing a few of the papers listed below in the main body of your paper
+
+In addition to the list printed below, the program has created the file secondpart.bibtex that contains the list in bibtex format
+You can import this file easily into all common literature databanks and citation aid programs
+
+It goes without saying that in many instances, there are alternative algorithms to achieve similar
+results as the ones you have gotten from ORCA. It is, of course, also the case that in some instances
+ORCA just re-implements algorithms worked out by others. We are fully aware of that and we are also
+fully appreciative of our colleagues work. Hence this citation list should not be read as indicating
+that the listed papers, which are focused on our own work, are the only ones worth citing. It simply
+meant to make it easier for users to cite ORCA specific papers. It is not a substitute for doing your
+own literature research and citing the relevant literature in a scientifically appropriate manner.
+
+List of essential papers. We consider these as the minimum necessary citations
+
+  1. Neese, F.
+     Software update: the ORCA program system, version 6.0
+     WIRES Comput. Molec. Sci. 2025 15(1), e70019
+     doi.org/10.1002/wcms.70019
+
+List of papers to cite with high priority. The work reported in these papers was absolutely
+necessary for this run to complete.
+Our perspective: the developers of density functionals and basis sets usually get cited in chemistry papers
+Good! But without the algorithms to do something with them, the functionals or basis sets would not do anything.
+Hence, in our opinion, the algorithm design and method developments papers are equally worthy of getting cited
+
+  1. Neese, F.
+     An improvement of the resolution of the identity approximation for the formation of the Coulomb matrix
+     J. Comp. Chem. 2003 24(14), 1740-1747
+     doi.org/10.1002/jcc.10318
+  2. Neese, F.; Wennmohs, F.; Hansen, A.; Becker, U.
+     Efficient, approximate and parallel Hartree-Fock and hybrid DFT calculations. A 'chain-of-spheres' algorithm for the Hartree-Fock exchange
+     Chem. Phys. 2009 356(1-3), 98-109
+     doi.org/10.1016/j.chemphys.2008.10.036
+  3. Asgeirsson, V.; Orri Birgisson, B.; Björnsson, R.; Becker, U.; Neese, F.; Riplinger, C.; Jonsson, H.
+     Nudged Elastic Band Method for Molecular Reactions Using Energy-Weighted Springs Combined with Eigenvector Following
+     J. Chem. Theory Comput. 2021 17(8), 4929-4945
+     doi.org/10.1021/acs.jctc.1c00462
+  4. Helmich-Paris, B.; de Souza, B.; Neese, F.; Izsák, R.
+     An improved chain of spheres for exchange algorithm
+     J. Chem. Phys. 2021 155(10), 104109
+     doi.org/10.1063/5.0058766
+  5. Neese, F.
+     The SHARK Integral Generation and Digestion System
+     J. Comp. Chem. 2022 44(3), 381
+     doi.org/10.1002/jcc.26942
+  6. Schmerwitz, Y.L.A.; Asgeirsson, V.; Jonsson, H.
+     Improved Initialization of Optimal Path Calculations
+     Using Sequential Traversal over the
+     Image-Dependent Pair Potential Surface
+     J. Chem. Theory Comput. 2023 20(1), 155-163
+     doi.org/10.1021/acs.jctc.3c01111
+
+List of suggested additional citations. These are papers that are important in the 'surrounding' of 
+of this run, or papers that preceded the highly important papers. If you like your results we are grateful for a citation.
+
+  1. Izsak, R.; Neese, F.
+     An overlap fitted chain of spheres exchange method
+     J. Chem. Phys. 2011 135 , 144105
+     doi.org/10.1063/1.3646921
+  2. Izsak, R.; Hansen, A.; Neese, F.
+     The resolution of identity and chain of spheres approximations for the LPNO-CCSD singles Fock term
+     Molec. Phys. 2012 110 , 2413-2417
+     doi.org/10.1080/00268976.2012.687466
+  3. Neese, F.
+     The ORCA program system
+     WIRES Comput. Molec. Sci. 2012 2(1), 73-78
+     doi.org/10.1002/wcms.81
+  4. Izsak, R.; Neese, F.; Klopper, W.
+     Robust fitting techniques in the chain of spheres approximation to the Fock exchange: The role of the complementary space
+     J. Chem. Phys. 2013 139 , 
+     doi.org/10.1063/1.4819264
+  5. Neese, F.
+     Software update: the ORCA program system, version 4.0
+     WIRES Comput. Molec. Sci. 2018 8(1), 1-6
+     doi.org/10.1002/wcms.1327
+  6. Neese, F.; Wennmohs, F.; Becker, U.; Riplinger, C.
+     The ORCA quantum chemistry program package
+     J. Chem. Phys. 2020 152(22), 224108
+     doi.org/10.1063/5.0004608
+  7. Neese, F.
+     Software update: The ORCA program system—Version 5.0
+     WIRES Comput. Molec. Sci. 2022 12(1), e1606
+     doi.org/10.1002/wcms.1606
+
+List of optional additional citations
+
+  1. Neese, F.
+     Approximate second-order SCF convergence for spin unrestricted wavefunctions
+     Chem. Phys. Lett. 2000 325(1-3), 93-98
+     doi.org/10.1016/s0009-2614(00)00662-x
+
+Timings for individual modules:
+
+Sum of individual times          ...    26626.908 sec (= 443.782 min)
+Startup calculation              ...        5.157 sec (=   0.086 min)   0.0 %
+SCF iterations                   ...       84.782 sec (=   1.413 min)   0.3 %
+SCF Gradient evaluation          ...       12.910 sec (=   0.215 min)   0.0 %
+NEB Iterations                   ...    26524.058 sec (= 442.068 min)  99.6 %
+                             ****ORCA TERMINATED NORMALLY****
+TOTAL RUN TIME: 0 days 7 hours 22 minutes 4 seconds 658 msec

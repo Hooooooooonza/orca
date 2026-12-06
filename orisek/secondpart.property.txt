@@ -1,0 +1,29 @@
+*************************************************
+******************* ORCA 6.1.1 ******************
+*************************************************
+$Calculation_Status
+   &GeometryIndex 0
+   &version [&Type "String"] "6.1.1"
+   &progName [&Type "String"] "orca"
+   &Status [&Type "String"] "NORMAL TERMINATION"
+$End
+$Calculation_Info
+   &GeometryIndex 0
+   &Mult [&Type "Integer"] 1
+   &Charge [&Type "Integer"] 1
+   &NumOfAtoms [&Type "Integer"] 17
+   &NumOfElectrons [&Type "Integer"] 86
+   &NumOfBasisFuncts [&Type "Integer"] 193
+   &NumOfAuxCBasisFuncts [&Type "Integer"] 0
+   &NumOfAuxJBasisFuncts [&Type "Integer"] 643
+   &NumOfAuxJKBasisFuncts [&Type "Integer"] 0
+   &NumOfCABSBasisFuncts [&Type "Integer"] 0
+$End
+$Calculation_Timings
+   &GeometryIndex 0
+   &GTOINT [&Type "Double"]       5.1572629999999977e+00
+   &SCF [&Type "Double"]       8.4781785000000013e+01
+   &SCFGRAD [&Type "Double"]       1.2910364999999992e+01
+   &NEB [&Type "Double"]       2.6524058416000000e+04
+   &SUM [&Type "Double"]       2.6626907829000000e+04
+$End
