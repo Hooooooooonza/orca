@@ -1,0 +1,1212 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,    ,#,          
+            ##       ##  ##   ,#'  ##            #'  '#       #'       ,# #          
+            ##       ##  #######   ##           ,######,      #####,      #          
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #      #          
+             '#######'   ##     ##  '#######'  #'      '#     '####' #    #          
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 6.1.1  -  RELEASE   -
+                                (GIT: $487d211c$)
+                          ($2025-11-21 10:33:24 +0100$)
+                                                                         
+                                  - NO-DMRG VERSION -                    
+                                                                         
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Suceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+  Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum      
+  Ute Becker             : All parallelization in ORCA, NUMFREQ, NUMCALC 
+  Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD           
+  Dmytro Bykov           : pre 5.0 version of the SCF Hessian            
+  Marcos Casanova-Páez   : Triplet and SCS-CIS(D). UHF-(DLPNO)-IP/EA/STEOM-CCSD. UHF-CVS-IP/STEOM-CCSD   
+  Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE 
+  Pauline Colinet        : FMM embedding                                 
+  Dipayan Datta          : RHF DLPNO-CCSD density                        
+  Achintya Kumar Dutta   : EOM-CC, STEOM-CC                              
+  Nicolas Foglia         : Exact transition moments, OPA infrastructure, MCD improvements    
+  Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI      
+  Miquel Garcia-Rates    : C-PCM and meta-GGA Hessian, CCSD/C-PCM, Gaussian charge scheme 
+  Tiago L. C. Gouveia    : GS-ROHF, GS-ROCIS                             
+  Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization        
+  Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods 
+  Ingolf Harden          : AUTO-CI MPn and infrastructure                
+  Benjamin Helmich-Paris : MC-RPA, TRAH-(SCF,CASSCF), AVAS, COSX integrals, SCF dyn. polar., MC-PDFT, srDFT 
+  Lee Huntington         : MR-EOM, pCC                                   
+  Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM     
+  Riya Kayal             : Wick's Theorem for AUTO-CI, AUTO-CI UHF-CCSDT 
+  Emily Kempfer          : AUTO-CI RHF CISDT and CCSDT, approximate NEVPT4
+  Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K, improved NEVPT2 
+  Axel Koslowski         : Symmetry handling                             
+  Simone Kossmann        : meta-GGA functionals, TD-DFT gradient, OOMP2, (MP2 Hessian; deprecated post 5.0) 
+  Lucas Lang             : DCDCAS, Hyperfine gauge corrections, ICE-SOC+SSC
+  Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC        
+  Spencer Leger          : CASSCF response                               
+  Dagmar Lenk            : GEPOL surface, SMD, ORCA-2-JSON               
+  Dimitrios Liakos       : Extrapolation schemes; Compound Job, Property file
+  Dimitrios Manganas     : Further ROCIS development; embedding schemes. LFT, Crystal Embedding 
+  Dimitrios Pantazis     : SARC Basis sets                               
+  Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients 
+  Taras Petrenko         : pre 6.0 DFT Hessian and TD-DFT gradient,  ECA, NRVS 
+  Petra Pikulova         : Analytic Raman intensities                    
+  Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient                 
+  Shashank Vittal Rao    : ES-AILFT, MagRelax                            
+  Christoph Reimann      : Effective Core Potentials                     
+  Marius Retegan         : Local ZFS, SOC                                
+  Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples 
+  Michael Roemelt        : Original ROCIS implementation, recursive CI coupling coefficients
+  Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density      
+  Barbara Sandhoefer     : DKH picture change effects                    
+  Yorick L. A. Schmerwitz: GMF and freeze-and-release deltaSCF, NEB S-IDPP initial path                    
+  Kantharuban Sivalingam : CASSCF convergence/infrastructure, NEVPT2, NEVPT3, NEVPT4(SD), FIC-MRCI and CEPA variants
+  Bernardo de Souza      : ESD, SOC TD-DFT                               
+  Georgi L. Stoychev     : AutoAux, RI-MP2 NMR, DLPNO-MP2 response, X2C  
+  Van Anh Tran           : RI-MP2 g-tensors                              
+  Willem Van den Heuvel  : Paramagnetic NMR                              
+  Zikuan Wang            : NOTCH, Electric field optimization            
+  Frank Wennmohs         : Technical directorship and infrastructure     
+  Hang Xu                : AUTO-CI-Response properties                   
+                                                                         
+[FACCTs GmbH]                                                            
+  Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf Harden, Hagen Neugebauer, Anastasios Papadopoulos, 
+  Christoph Riplinger, Bernardo de Souza, Georgi L. Stoychev                                                    
+                                                                 
+  APM, various basis sets, CI-OPT, improved COSX, DLPNO-Multilevel,           
+  DOCKER, DRACO, updates on ESD, Fragmentator, GOAT, IRC, LR-CPCM, L-BFGS, MBIS, meta-GGA TD-DFT gradient, ML-optimized integration grids, 
+  MM, NACMEs, nearIR, NEB, NEB-TS, NL-DFT gradient (VV10), 2- and 3-layer-ONIOM, interface openCOSMO-RS, QMMM,   
+  Crystal-QMMM, RESP, rigid body optimization, SF, symmetry and pop. for TD-DFT, various functionals, SOLVATOR                                   
+                                                                         
+[Other institutions]                                                     
+  V. Asgeirsson          : NEB                                           
+  Christoph Bannwarth    : sTDA-DFT, sTD-DFT, PBEh-3c, B97-3c, D3        
+  Giovanni Bistoni       : ETS/NOCV, ADLD/ADEX, COVALED                  
+  Martin Brehm           : Molecular dynamics                            
+  Ronald Cardenas        : ETS/NOCV                                      
+  Martina Colucci        : COVALED                                       
+  Sebastian Ehlert       : rSCAN, r2SCAN, r2SCAN-3c, D4, dhf basis sets  
+  Marvin Friede          : D4 for Fr, Ra, Ac-Lr                          
+  Lars Goerigk           : TD-DFT with DH, B97 family of functionals     
+  Stefan Grimme          : VdW corrections, initial TS optimization, DFT functionals, gCP, sTDA/sTD-DF 
+  Waldemar Hujo          : DFT-NL                                        
+  H. Jonsson             : NEB                                           
+  Holger Kruse           : gCP                                           
+  Marcel Mueller         : wB97X-3c, vDZP basis set                      
+  Hagen Neugebauer       : wr2SCAN, Native XTB                           
+  Gianluca Regni         : ADLD/ADEX                                     
+  Tobias Risthaus        : pre 6.0 range-separated hybrid DFT and stability analysis
+  Lukas Wittmann         : regularized MP2, r2SCAN double-hybrids, wr2SCAN        
+                                                                         
+We gratefully acknowledge several colleagues who have allowed us to      
+interface, adapt or use parts of their codes:                            
+  Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods 
+  Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG                   
+  Ulf Ekstrom                                   : XCFun DFT Library      
+  Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+  Frank Weinhold                                : gennbo (NPA and NBO analysis)           
+  Simon Mueller                                 : openCOSMO-RS                            
+  Christopher J. Cramer and Donald G. Truhlar   : smd solvation model                     
+  S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library                           
+  Liviu Ungur et al                             : ANISO software                          
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 7.0.0
+ For citations please refer to: https://libxc.gitlab.io
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Zen SINGLE_THREADED
+        Core in use  :  Zen
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+  ***********************************
+  * Starting time: Tue Dec 22 16:54:35 2026
+  * Host name:     not-potato
+  * Process ID:    989706
+  * Working dir.:  /home/conn/calc
+  ***********************************
+
+
+
+***************************************
+The coordinates will be read from file: ferrocen.xyz
+***************************************
+
+
+Your calculation utilizes the atom-pairwise dispersion correction
+with the Becke-Johnson damping scheme (D3BJ)
+
+
+Warning: RI is on but no J-basis has been assigned. Assigning Def2/J (nothing to worry about!)
+================================================================================
+
+----- Orbital basis set information -----
+Your calculation utilizes the basis: def2-SVP
+   F. Weigend and R. Ahlrichs, Phys. Chem. Chem. Phys. 7, 3297 (2005).
+
+----- AuxJ basis set information -----
+Your calculation utilizes the auxiliary basis: def2/J
+   H-Rn: F. Weigend, Phys. Chem. Chem. Phys. 8, 1057 (2006).
+   Fr-Lr: K. Eichkorn, F. Weigend, O. Treutler, R. Ahlrichs; Theor. Chem. Acc. 97, 119 (1997).
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+WARNING: Old DensityContainer found on disk!
+         Will remove this file - 
+         If you want to keep old densities, please start your calculation with a different basename. 
+
+
+WARNING: Geometry Optimization
+  ===> : Switching off AutoStart
+         For restart on a previous wavefunction, please use MOREAD
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = ferrocen.inp
+|  1> ! B3LYP D3BJ TightOPT TightSCF opt freq printmos largeprint PAL8
+|  2> 
+|  3> *xyzfile 0 1 ferrocen.xyz
+|  4> 
+|  5>                          ****END OF INPUT****
+================================================================================
+
+                       *****************************
+                       * Geometry Optimization Run *
+                       *****************************
+
+Geometry optimization settings:
+Update method            Update   .... BFGS
+Choice of coordinates    CoordSys .... (2022) Redundant Internals
+Initial Hessian          InHess   .... Almloef's Model
+Max. no of cycles        MaxIter  .... 63
+
+Convergence Tolerances:
+Energy Change            TolE     ....  1.0000e-06 Eh
+Max. Gradient            TolMAXG  ....  1.0000e-04 Eh/bohr
+RMS Gradient             TolRMSG  ....  3.0000e-05 Eh/bohr
+Max. Displacement        TolMAXD  ....  1.0000e-03 bohr
+RMS Displacement         TolRMSD  ....  6.0000e-04 bohr
+Strict Convergence                .... False
+
+------------------------------------------------------------------------------
+                        ORCA OPTIMIZATION COORDINATE SETUP
+------------------------------------------------------------------------------
+
+The optimization will be done in redundant internal coordinates (2022)
+Making redundant internal coordinates   ...  (2022 redundants) done
+Evaluating the initial hessian          ...  (Almloef) done
+Evaluating the coordinates              ...  done
+Calculating the B-matrix                .... done
+Calculating the G-matrix                .... done
+The number of degrees of freedom        ....  380
+
+    -----------------------------------------------------------------
+                    Redundant Internal Coordinates
+
+
+    -----------------------------------------------------------------
+         Definition                    Initial Value    Approx d2E/dq
+    -----------------------------------------------------------------
+      1. B(C   1,Fe  0)                  2.0400         0.580536   
+      2. B(H   2,C   1)                  1.0800         0.373575   
+      3. B(C   3,Fe  0)                  2.0400         0.580537   
+      4. B(C   3,C   1)                  1.4300         0.539413   
+      5. B(H   4,C   3)                  1.0800         0.373575   
+      6. B(C   5,C   3)                  1.4300         0.539412   
+      7. B(C   5,Fe  0)                  2.0400         0.580536   
+      8. B(H   6,C   5)                  1.0800         0.373575   
+      9. B(C   7,C   5)                  1.4300         0.539413   
+     10. B(C   7,Fe  0)                  2.0400         0.580536   
+     11. B(H   8,C   7)                  1.0800         0.373575   
+     12. B(C   9,C   7)                  1.4300         0.539412   
+     13. B(C   9,C   1)                  1.4300         0.539413   
+     14. B(C   9,Fe  0)                  2.0400         0.580537   
+     15. B(H  10,C   9)                  1.0800         0.373575   
+     16. B(C  11,Fe  0)                  2.0400         0.580536   
+     17. B(H  12,C  11)                  1.0800         0.373575   
+     18. B(C  13,C  11)                  1.4300         0.539412   
+     19. B(C  13,Fe  0)                  2.0400         0.580537   
+     20. B(H  14,C  13)                  1.0800         0.373575   
+     21. B(C  15,C  13)                  1.4300         0.539413   
+     22. B(C  15,Fe  0)                  2.0400         0.580536   
+     23. B(H  16,C  15)                  1.0800         0.373575   
+     24. B(C  17,C  15)                  1.4300         0.539413   
+     25. B(C  17,Fe  0)                  2.0400         0.580537   
+     26. B(H  18,C  17)                  1.0800         0.373575   
+     27. B(C  19,C  17)                  1.4300         0.539412   
+     28. B(C  19,C  11)                  1.4300         0.539413   
+     29. B(C  19,Fe  0)                  2.0400         0.580536   
+     30. B(H  20,C  19)                  1.0800         0.373575   
+     31. A(C   7,Fe  0,C  19)          138.9654         0.535767   
+     32. A(C   3,Fe  0,C  11)          110.9028         0.535768   
+     33. A(C   3,Fe  0,C  13)          110.9028         0.535768   
+     34. A(C   1,Fe  0,C   5)           69.0972         0.535767   
+     35. A(C   1,Fe  0,C  19)          110.9028         0.535767   
+     36. A(C   5,Fe  0,C  11)          138.9654         0.535767   
+     37. A(C   1,Fe  0,C   7)           69.0972         0.535767   
+     38. A(C   7,Fe  0,C  13)          138.9654         0.535768   
+     39. A(C   3,Fe  0,C  19)          138.9654         0.535768   
+     40. A(C   3,Fe  0,C   9)           69.0972         0.535768   
+     41. A(C   1,Fe  0,C   9)           41.0346         0.535767   
+     42. A(C  11,Fe  0,C  17)           69.0972         0.535768   
+     43. A(C  13,Fe  0,C  17)           69.0972         0.535768   
+     44. A(C  15,Fe  0,C  19)           69.0972         0.535767   
+     45. A(C   1,Fe  0,C  13)          138.9654         0.535767   
+     46. A(C  11,Fe  0,C  19)           41.0346         0.535767   
+     47. A(C   5,Fe  0,C  17)          138.9654         0.535768   
+     48. A(C   7,Fe  0,C  15)          110.9028         0.535767   
+     49. A(C  13,Fe  0,C  15)           41.0346         0.535767   
+     50. A(C   9,Fe  0,C  15)          138.9654         0.535767   
+     51. A(C  17,Fe  0,C  19)           41.0346         0.535768   
+     52. A(C   1,Fe  0,C   3)           41.0346         0.535767   
+     53. A(C  11,Fe  0,C  15)           69.0972         0.535767   
+     54. A(C   5,Fe  0,C   9)           69.0972         0.535768   
+     55. A(C   3,Fe  0,C   5)           41.0346         0.535768   
+     56. A(C   5,Fe  0,C  13)          110.9028         0.535768   
+     57. A(C   7,Fe  0,C   9)           41.0346         0.535768   
+     58. A(C   5,Fe  0,C  15)          110.9028         0.535767   
+     59. A(C  11,Fe  0,C  13)           41.0346         0.535768   
+     60. A(C   3,Fe  0,C  15)          138.9654         0.535767   
+     61. A(C   9,Fe  0,C  11)          138.9654         0.535768   
+     62. A(C   9,Fe  0,C  19)          110.9028         0.535768   
+     63. A(C   3,Fe  0,C   7)           69.0972         0.535768   
+     64. A(C   1,Fe  0,C  17)          138.9654         0.535767   
+     65. A(C  15,Fe  0,C  17)           41.0346         0.535767   
+     66. A(C  13,Fe  0,C  19)           69.0972         0.535768   
+     67. A(C   7,Fe  0,C  17)          110.9028         0.535768   
+     68. A(C   9,Fe  0,C  17)          110.9028         0.535768   
+     69. A(C   5,Fe  0,C   7)           41.0346         0.535767   
+     70. A(C   1,Fe  0,C  11)          110.9028         0.535767   
+     71. A(H   2,C   1,C   9)          126.0000         0.346857   
+     72. A(Fe  0,C   1,C   9)           69.4827         0.469457   
+     73. A(Fe  0,C   1,C   3)           69.4827         0.469457   
+     74. A(C   3,C   1,C   9)          108.0000         0.412988   
+     75. A(H   2,C   1,C   3)          126.0000         0.346857   
+     76. A(Fe  0,C   1,H   2)          126.6046         0.391799   
+     77. A(C   1,C   3,H   4)          126.0000         0.346857   
+     78. A(Fe  0,C   3,H   4)          126.6046         0.391799   
+     79. A(H   4,C   3,C   5)          126.0000         0.346857   
+     80. A(C   1,C   3,C   5)          108.0000         0.412988   
+     81. A(Fe  0,C   3,C   5)           69.4827         0.469457   
+     82. A(Fe  0,C   3,C   1)           69.4827         0.469457   
+     83. A(C   3,C   5,H   6)          126.0000         0.346857   
+     84. A(Fe  0,C   5,H   6)          126.6046         0.391799   
+     85. A(Fe  0,C   5,C   7)           69.4827         0.469457   
+     86. A(Fe  0,C   5,C   3)           69.4827         0.469457   
+     87. A(H   6,C   5,C   7)          126.0000         0.346857   
+     88. A(C   3,C   5,C   7)          108.0000         0.412988   
+     89. A(C   5,C   7,H   8)          126.0000         0.346857   
+     90. A(Fe  0,C   7,H   8)          126.6046         0.391799   
+     91. A(Fe  0,C   7,C   5)           69.4827         0.469457   
+     92. A(H   8,C   7,C   9)          126.0000         0.346857   
+     93. A(C   5,C   7,C   9)          108.0000         0.412988   
+     94. A(Fe  0,C   7,C   9)           69.4827         0.469457   
+     95. A(C   7,C   9,H  10)          126.0000         0.346857   
+     96. A(C   1,C   9,H  10)          126.0000         0.346857   
+     97. A(Fe  0,C   9,H  10)          126.6046         0.391799   
+     98. A(C   1,C   9,C   7)          108.0000         0.412988   
+     99. A(Fe  0,C   9,C   7)           69.4827         0.469457   
+    100. A(Fe  0,C   9,C   1)           69.4827         0.469457   
+    101. A(H  12,C  11,C  13)          126.0000         0.346857   
+    102. A(Fe  0,C  11,C  13)           69.4827         0.469457   
+    103. A(H  12,C  11,C  19)          126.0000         0.346857   
+    104. A(Fe  0,C  11,H  12)          126.6046         0.391799   
+    105. A(Fe  0,C  11,C  19)           69.4827         0.469457   
+    106. A(C  13,C  11,C  19)          108.0000         0.412988   
+    107. A(C  11,C  13,C  15)          108.0000         0.412988   
+    108. A(Fe  0,C  13,C  15)           69.4827         0.469457   
+    109. A(C  11,C  13,H  14)          126.0000         0.346857   
+    110. A(Fe  0,C  13,H  14)          126.6046         0.391799   
+    111. A(Fe  0,C  13,C  11)           69.4827         0.469457   
+    112. A(H  14,C  13,C  15)          126.0000         0.346857   
+    113. A(H  16,C  15,C  17)          126.0000         0.346857   
+    114. A(C  13,C  15,C  17)          108.0000         0.412988   
+    115. A(Fe  0,C  15,C  17)           69.4827         0.469457   
+    116. A(C  13,C  15,H  16)          126.0000         0.346857   
+    117. A(Fe  0,C  15,H  16)          126.6046         0.391799   
+    118. A(Fe  0,C  15,C  13)           69.4827         0.469457   
+    119. A(H  18,C  17,C  19)          126.0000         0.346857   
+    120. A(C  15,C  17,C  19)          108.0000         0.412988   
+    121. A(Fe  0,C  17,C  19)           69.4827         0.469457   
+    122. A(C  15,C  17,H  18)          126.0000         0.346857   
+    123. A(Fe  0,C  17,H  18)          126.6046         0.391799   
+    124. A(Fe  0,C  17,C  15)           69.4827         0.469457   
+    125. A(C  17,C  19,H  20)          126.0000         0.346857   
+    126. A(C  11,C  19,H  20)          126.0000         0.346857   
+    127. A(Fe  0,C  19,H  20)          126.6046         0.391799   
+    128. A(C  11,C  19,C  17)          108.0000         0.412988   
+    129. A(Fe  0,C  19,C  17)           69.4827         0.469457   
+    130. A(Fe  0,C  19,C  11)           69.4827         0.469457   
+    131. D(C   3,C   1,Fe  0,C   7)    -81.7828         0.010000   
+    132. D(H   2,C   1,Fe  0,C   5)   -157.9644         0.010000   
+    133. D(H   2,C   1,Fe  0,C  19)     22.0356         0.010000   
+    134. D(H   2,C   1,Fe  0,C   9)    120.2527         0.010000   
+    135. D(H   2,C   1,Fe  0,C   7)    157.9644         0.010000   
+    136. D(H   2,C   1,Fe  0,C  17)     59.7473         0.010000   
+    137. D(C   3,C   1,Fe  0,C  11)     98.2172         0.010000   
+    138. D(H   2,C   1,Fe  0,C  11)    -22.0356         0.010000   
+    139. D(C   3,C   1,Fe  0,C   5)    -37.7117         0.010000   
+    140. D(H   2,C   1,Fe  0,C   3)   -120.2527         0.010000   
+    141. D(C   3,C   1,Fe  0,C  13)     60.5054         0.010000   
+    142. D(H   2,C   1,Fe  0,C  13)    -59.7473         0.010000   
+    143. D(C   3,C   1,Fe  0,C   9)   -119.4946         0.010000   
+    144. D(Fe  0,C   3,C   1,H   2)    121.0029         0.023155   
+    145. D(H   4,C   3,C   1,Fe  0)   -121.0029         0.023155   
+    146. D(H   4,C   3,C   1,H   2)      0.0000         0.023155   
+    147. D(H   4,C   3,Fe  0,C  13)    -22.0355         0.010000   
+    148. D(H   4,C   3,Fe  0,C  11)     22.0356         0.010000   
+    149. D(C   1,C   3,Fe  0,C  19)    -60.5054         0.010000   
+    150. D(H   4,C   3,Fe  0,C   1)    120.2527         0.010000   
+    151. D(H   4,C   3,Fe  0,C   9)    157.9645         0.010000   
+    152. D(C   5,C   3,C   1,Fe  0)     58.9971         0.023155   
+    153. D(H   4,C   3,Fe  0,C   5)   -120.2527         0.010000   
+    154. D(Fe  0,C   3,C   1,C   9)    -58.9971         0.023155   
+    155. D(C   1,C   3,Fe  0,C  11)    -98.2171         0.010000   
+    156. D(C   5,C   3,C   1,H   2)    180.0000         0.023155   
+    157. D(C   1,C   3,Fe  0,C   5)    119.4946         0.010000   
+    158. D(H   4,C   3,C   1,C   9)    180.0000         0.023155   
+    159. D(C   1,C   3,Fe  0,C  13)   -142.2883         0.010000   
+    160. D(C   5,C   3,C   1,C   9)      0.0000         0.023155   
+    161. D(H   4,C   3,Fe  0,C   7)   -157.9644         0.010000   
+    162. D(C   1,C   3,Fe  0,C   7)     81.7829         0.010000   
+    163. D(C   1,C   3,Fe  0,C   9)     37.7117         0.010000   
+    164. D(C   1,C   3,Fe  0,C  15)    180.0000         0.010000   
+    165. D(C   7,C   5,C   3,C   1)      0.0000         0.023155   
+    166. D(H   6,C   5,Fe  0,C  13)     22.0355         0.010000   
+    167. D(Fe  0,C   5,C   3,C   1)    -58.9971         0.023155   
+    168. D(H   6,C   5,C   3,C   1)    180.0000         0.023155   
+    169. D(H   6,C   5,C   3,Fe  0)   -121.0029         0.023155   
+    170. D(C   3,C   5,Fe  0,C  15)   -142.2883         0.010000   
+    171. D(H   6,C   5,Fe  0,C   7)   -120.2527         0.010000   
+    172. D(C   3,C   5,Fe  0,C  17)   -180.0000         0.010000   
+    173. D(H   6,C   5,Fe  0,C  11)     59.7473         0.010000   
+    174. D(H   6,C   5,Fe  0,C   1)    157.9644         0.010000   
+    175. D(C   7,C   5,C   3,H   4)    180.0000         0.023155   
+    176. D(C   7,C   5,C   3,Fe  0)     58.9971         0.023155   
+    177. D(Fe  0,C   5,C   3,H   4)    121.0029         0.023155   
+    178. D(H   6,C   5,C   3,H   4)      0.0000         0.023155   
+    179. D(H   6,C   5,Fe  0,C   9)   -157.9645         0.010000   
+    180. D(H   6,C   5,Fe  0,C   3)    120.2527         0.010000   
+    181. D(C   3,C   5,Fe  0,C  13)    -98.2172         0.010000   
+    182. D(C   3,C   5,Fe  0,C   9)     81.7828         0.010000   
+    183. D(C   3,C   5,Fe  0,C  11)    -60.5054         0.010000   
+    184. D(C   3,C   5,Fe  0,C   7)    119.4946         0.010000   
+    185. D(C   3,C   5,Fe  0,C   1)     37.7117         0.010000   
+    186. D(C   5,C   7,Fe  0,C  19)    180.0000         0.010000   
+    187. D(C   5,C   7,Fe  0,C   1)     81.7829         0.010000   
+    188. D(C   5,C   7,Fe  0,C   3)     37.7117         0.010000   
+    189. D(C   5,C   7,Fe  0,C   9)    119.4946         0.010000   
+    190. D(C   5,C   7,Fe  0,C  13)    -60.5054         0.010000   
+    191. D(C   5,C   7,Fe  0,C  15)    -98.2171         0.010000   
+    192. D(C   5,C   7,Fe  0,C  17)   -142.2883         0.010000   
+    193. D(C   9,C   7,C   5,H   6)    180.0000         0.023155   
+    194. D(H   8,C   7,C   5,C   3)    180.0000         0.023155   
+    195. D(Fe  0,C   7,C   5,H   6)    121.0029         0.023155   
+    196. D(H   8,C   7,C   5,H   6)      0.0000         0.023155   
+    197. D(Fe  0,C   7,C   5,C   3)    -58.9971         0.023155   
+    198. D(C   9,C   7,C   5,Fe  0)     58.9971         0.023155   
+    199. D(H   8,C   7,Fe  0,C  15)     22.0356         0.010000   
+    200. D(H   8,C   7,C   5,Fe  0)   -121.0029         0.023155   
+    201. D(H   8,C   7,Fe  0,C  13)     59.7473         0.010000   
+    202. D(H   8,C   7,Fe  0,C   9)   -120.2527         0.010000   
+    203. D(H   8,C   7,Fe  0,C   5)    120.2527         0.010000   
+    204. D(H   8,C   7,Fe  0,C   3)    157.9645         0.010000   
+    205. D(C   9,C   7,C   5,C   3)      0.0000         0.023155   
+    206. D(H   8,C   7,Fe  0,C   1)   -157.9644         0.010000   
+    207. D(H  10,C   9,C   7,C   5)    180.0000         0.023155   
+    208. D(Fe  0,C   9,C   7,C   5)    -58.9971         0.023155   
+    209. D(C   1,C   9,C   7,Fe  0)     58.9971         0.023155   
+    210. D(C   1,C   9,C   7,H   8)    180.0000         0.023155   
+    211. D(H  10,C   9,C   7,Fe  0)   -121.0029         0.023155   
+    212. D(C   1,C   9,C   7,C   5)      0.0000         0.023155   
+    213. D(H  10,C   9,C   1,C   3)    180.0000         0.023155   
+    214. D(H  10,C   9,C   1,H   2)      0.0000         0.023155   
+    215. D(C   7,C   9,C   1,C   3)      0.0000         0.023155   
+    216. D(C   7,C   9,C   1,H   2)    180.0000         0.023155   
+    217. D(C   7,C   9,C   1,Fe  0)    -58.9971         0.023155   
+    218. D(C   1,C   9,Fe  0,C  19)     98.2171         0.010000   
+    219. D(C   7,C   9,Fe  0,C  15)    -60.5054         0.010000   
+    220. D(C   7,C   9,Fe  0,C  11)    180.0000         0.010000   
+    221. D(C   7,C   9,Fe  0,C   3)     81.7829         0.010000   
+    222. D(C   7,C   9,Fe  0,C   1)    119.4946         0.010000   
+    223. D(C   7,C   9,Fe  0,C   5)     37.7117         0.010000   
+    224. D(H  10,C   9,C   1,Fe  0)    121.0029         0.023155   
+    225. D(C   7,C   9,Fe  0,C  17)    -98.2171         0.010000   
+    226. D(C   1,C   9,Fe  0,C  17)    142.2883         0.010000   
+    227. D(Fe  0,C   9,C   1,H   2)   -121.0029         0.023155   
+    228. D(C   1,C   9,Fe  0,C  15)    180.0000         0.010000   
+    229. D(C   1,C   9,Fe  0,C  11)     60.5054         0.010000   
+    230. D(H  10,C   9,C   7,H   8)      0.0000         0.023155   
+    231. D(Fe  0,C   9,C   7,H   8)    121.0029         0.023155   
+    232. D(C   1,C   9,Fe  0,C   7)   -119.4946         0.010000   
+    233. D(C   1,C   9,Fe  0,C   5)    -81.7829         0.010000   
+    234. D(C   1,C   9,Fe  0,C   3)    -37.7117         0.010000   
+    235. D(Fe  0,C   9,C   1,C   3)     58.9971         0.023155   
+    236. D(C  19,C  11,C   7,H   8)    -59.7473         0.010000   
+    237. D(C  13,C  11,C   7,C   9)    180.0000         0.010000   
+    238. D(H  12,C  11,Fe  0,C  15)    157.9644         0.010000   
+    239. D(H  12,C  11,C   7,H   8)   -180.0000         0.010000   
+    240. D(H  12,C  11,C   7,C   5)     59.7473         0.010000   
+    241. D(C  13,C  11,Fe  0,C   5)    -60.5054         0.010000   
+    242. D(C  13,C  11,Fe  0,C   3)    -98.2172         0.010000   
+    243. D(C  13,C  11,Fe  0,C   1)   -142.2883         0.010000   
+    244. D(C  13,C  11,Fe  0,C  15)     37.7117         0.010000   
+    245. D(H  12,C  11,Fe  0,C  19)   -120.2527         0.010000   
+    246. D(H  12,C  11,Fe  0,C  17)   -157.9645         0.010000   
+    247. D(C  13,C  11,Fe  0,C   9)   -180.0000         0.010000   
+    248. D(C  13,C  11,C   7,H   8)     59.7473         0.010000   
+    249. D(H  12,C  11,Fe  0,C  13)    120.2527         0.010000   
+    250. D(H  12,C  11,Fe  0,C   9)    -59.7473         0.010000   
+    251. D(H  12,C  11,Fe  0,C   5)     59.7473         0.010000   
+    252. D(C  19,C  11,C   7,C   5)    180.0000         0.010000   
+    253. D(C  13,C  11,C   7,C   5)    -60.5054         0.010000   
+    254. D(H  12,C  11,Fe  0,C   3)     22.0355         0.010000   
+    255. D(H  12,C  11,C   7,C   9)    -59.7473         0.010000   
+    256. D(H  12,C  11,Fe  0,C   1)    -22.0356         0.010000   
+    257. D(C  11,C  13,Fe  0,C   1)     60.5054         0.010000   
+    258. D(C  15,C  13,C  11,H  12)    180.0000         0.023155   
+    259. D(C  15,C  13,C  11,Fe  0)    -58.9971         0.023155   
+    260. D(H  14,C  13,C  11,C  19)    180.0000         0.023155   
+    261. D(H  14,C  13,C  11,Fe  0)    121.0029         0.023155   
+    262. D(Fe  0,C  13,C  11,C  19)     58.9971         0.023155   
+    263. D(Fe  0,C  13,C  11,H  12)   -121.0029         0.023155   
+    264. D(C  15,C  13,C   9,C   7)    -60.5054         0.010000   
+    265. D(C  15,C  13,C   9,C   1)    180.0000         0.010000   
+    266. D(H  14,C  13,C   9,H  10)    180.0000         0.010000   
+    267. D(H  14,C  13,C   9,C   7)     59.7473         0.010000   
+    268. D(H  14,C  13,C   9,C   1)    -59.7473         0.010000   
+    269. D(C  11,C  13,C   9,H  10)    -59.7473         0.010000   
+    270. D(C  11,C  13,C   9,C   7)    180.0000         0.010000   
+    271. D(C  11,C  13,C   9,C   1)     60.5054         0.010000   
+    272. D(H  14,C  13,Fe  0,C  15)    120.2527         0.010000   
+    273. D(H  14,C  13,Fe  0,C  11)   -120.2527         0.010000   
+    274. D(H  14,C  13,Fe  0,C   7)     59.7473         0.010000   
+    275. D(H  14,C  13,Fe  0,C   5)     22.0356         0.010000   
+    276. D(H  14,C  13,Fe  0,C   3)    -22.0355         0.010000   
+    277. D(H  14,C  13,Fe  0,C   1)    -59.7473         0.010000   
+    278. D(C  11,C  13,Fe  0,C  19)    -37.7117         0.010000   
+    279. D(C  11,C  13,Fe  0,C  17)    -81.7829         0.010000   
+    280. D(H  14,C  13,C  11,H  12)      0.0000         0.023155   
+    281. D(C  11,C  13,Fe  0,C  15)   -119.4946         0.010000   
+    282. D(C  11,C  13,Fe  0,C   7)    180.0000         0.010000   
+    283. D(C  11,C  13,Fe  0,C   5)    142.2883         0.010000   
+    284. D(C  15,C  13,C  11,C  19)      0.0000         0.023155   
+    285. D(C  11,C  13,Fe  0,C   3)     98.2171         0.010000   
+    286. D(C  17,C  15,C  13,H  14)    180.0000         0.023155   
+    287. D(C  17,C  15,C  13,Fe  0)    -58.9971         0.023155   
+    288. D(H  16,C  15,C  13,H  14)      0.0000         0.023155   
+    289. D(H  16,C  15,C  13,C  11)    180.0000         0.023155   
+    290. D(H  16,C  15,C  13,Fe  0)    121.0029         0.023155   
+    291. D(Fe  0,C  15,C  13,H  14)   -121.0029         0.023155   
+    292. D(Fe  0,C  15,C  13,C  11)     58.9971         0.023155   
+    293. D(C  17,C  15,C   1,C   3)    180.0000         0.010000   
+    294. D(H  16,C  15,C   1,C   9)     59.7473         0.010000   
+    295. D(H  16,C  15,C   1,C   3)    -59.7473         0.010000   
+    296. D(H  16,C  15,C   1,H   2)    180.0000         0.010000   
+    297. D(C  13,C  15,C   1,C   9)    180.0000         0.010000   
+    298. D(C  13,C  15,C   1,C   3)     60.5054         0.010000   
+    299. D(C  13,C  15,C   1,H   2)    -59.7473         0.010000   
+    300. D(H  16,C  15,Fe  0,C  13)   -120.2527         0.010000   
+    301. D(H  16,C  15,Fe  0,C  11)   -157.9644         0.010000   
+    302. D(H  16,C  15,Fe  0,C   9)     59.7473         0.010000   
+    303. D(H  16,C  15,Fe  0,C   7)     22.0356         0.010000   
+    304. D(C  17,C  15,C   1,H   2)     59.7473         0.010000   
+    305. D(H  16,C  15,Fe  0,C   5)    -22.0356         0.010000   
+    306. D(H  16,C  15,Fe  0,C   3)    -59.7473         0.010000   
+    307. D(C  13,C  15,Fe  0,C  19)    -81.7828         0.010000   
+    308. D(C  13,C  15,Fe  0,C  17)   -119.4946         0.010000   
+    309. D(C  13,C  15,Fe  0,C  11)    -37.7117         0.010000   
+    310. D(C  13,C  15,Fe  0,C   9)    180.0000         0.010000   
+    311. D(C  13,C  15,Fe  0,C   7)    142.2883         0.010000   
+    312. D(C  17,C  15,C  13,C  11)      0.0000         0.023155   
+    313. D(C  13,C  15,Fe  0,C   5)     98.2172         0.010000   
+    314. D(C  13,C  15,Fe  0,C   3)     60.5054         0.010000   
+    315. D(C  19,C  17,C  15,H  16)    180.0000         0.023155   
+    316. D(C  19,C  17,C  15,C  13)      0.0000         0.023155   
+    317. D(C  19,C  17,C  15,Fe  0)    -58.9971         0.023155   
+    318. D(H  18,C  17,C  15,H  16)      0.0000         0.023155   
+    319. D(H  18,C  17,C  15,C  13)    180.0000         0.023155   
+    320. D(H  18,C  17,C  15,Fe  0)    121.0029         0.023155   
+    321. D(Fe  0,C  17,C  15,C  13)     58.9971         0.023155   
+    322. D(C  19,C  17,C   3,H   4)     59.7473         0.010000   
+    323. D(C  19,C  17,C   3,C   1)    -60.5054         0.010000   
+    324. D(H  18,C  17,C   3,H   4)    180.0000         0.010000   
+    325. D(H  18,C  17,C   3,C   1)     59.7473         0.010000   
+    326. D(C  15,C  17,C   3,C   5)     60.5054         0.010000   
+    327. D(C  15,C  17,C   3,H   4)    -59.7473         0.010000   
+    328. D(C  15,C  17,C   3,C   1)    180.0000         0.010000   
+    329. D(H  18,C  17,Fe  0,C  13)   -157.9645         0.010000   
+    330. D(H  18,C  17,Fe  0,C  11)    157.9644         0.010000   
+    331. D(H  18,C  17,Fe  0,C   9)     22.0355         0.010000   
+    332. D(H  18,C  17,C   3,C   5)    -59.7473         0.010000   
+    333. D(H  18,C  17,Fe  0,C   7)    -22.0356         0.010000   
+    334. D(H  18,C  17,Fe  0,C   5)    -59.7473         0.010000   
+    335. D(H  18,C  17,Fe  0,C   1)     59.7473         0.010000   
+    336. D(Fe  0,C  17,C  15,H  16)   -121.0029         0.023155   
+    337. D(C  15,C  17,Fe  0,C  19)   -119.4946         0.010000   
+    338. D(C  15,C  17,Fe  0,C  13)    -37.7117         0.010000   
+    339. D(C  15,C  17,Fe  0,C  11)    -81.7829         0.010000   
+    340. D(C  15,C  17,Fe  0,C   9)    142.2883         0.010000   
+    341. D(C  15,C  17,Fe  0,C   7)     98.2171         0.010000   
+    342. D(C  15,C  17,Fe  0,C   5)     60.5054         0.010000   
+    343. D(C  15,C  17,Fe  0,C   1)    180.0000         0.010000   
+    344. D(H  20,C  19,C  17,H  18)      0.0000         0.023155   
+    345. D(H  20,C  19,C  17,C  15)    180.0000         0.023155   
+    346. D(H  20,C  19,C  17,Fe  0)    121.0029         0.023155   
+    347. D(C  11,C  19,C  17,C  15)      0.0000         0.023155   
+    348. D(C  11,C  19,C  17,Fe  0)    -58.9971         0.023155   
+    349. D(Fe  0,C  19,C  17,H  18)   -121.0029         0.023155   
+    350. D(Fe  0,C  19,C  17,C  15)     58.9971         0.023155   
+    351. D(H  20,C  19,C  11,C  13)    180.0000         0.023155   
+    352. D(H  20,C  19,C  11,H  12)      0.0000         0.023155   
+    353. D(H  20,C  19,C  11,Fe  0)   -121.0029         0.023155   
+    354. D(C  17,C  19,C  11,H  12)    180.0000         0.023155   
+    355. D(C  17,C  19,C  11,Fe  0)     58.9971         0.023155   
+    356. D(Fe  0,C  19,C  11,C  13)    -58.9971         0.023155   
+    357. D(H  20,C  19,C   5,H   6)    180.0000         0.010000   
+    358. D(H  20,C  19,C   5,C   3)     59.7473         0.010000   
+    359. D(C  17,C  19,C   5,C   7)     60.5054         0.010000   
+    360. D(C  17,C  19,C   5,H   6)    -59.7473         0.010000   
+    361. D(C  17,C  19,C   5,C   3)    180.0000         0.010000   
+    362. D(C  11,C  19,C   5,C   7)    180.0000         0.010000   
+    363. D(C  11,C  19,C   5,H   6)     59.7473         0.010000   
+    364. D(Fe  0,C  19,C  11,H  12)    121.0029         0.023155   
+    365. D(C  11,C  19,C   5,C   3)    -60.5054         0.010000   
+    366. D(C  17,C  19,Fe  0,C  13)    -81.7828         0.010000   
+    367. D(C  17,C  19,Fe  0,C  11)   -119.4946         0.010000   
+    368. D(C  17,C  19,C  11,C  13)      0.0000         0.023155   
+    369. D(C  17,C  19,Fe  0,C   9)     98.2172         0.010000   
+    370. D(C  17,C  19,Fe  0,C   7)     60.5054         0.010000   
+    371. D(C  17,C  19,Fe  0,C   3)    180.0000         0.010000   
+    372. D(C  17,C  19,Fe  0,C   1)    142.2883         0.010000   
+    373. D(C  11,C  19,Fe  0,C  17)    119.4946         0.010000   
+    374. D(C  11,C  19,Fe  0,C  15)     81.7829         0.010000   
+    375. D(C  11,C  19,Fe  0,C  13)     37.7117         0.010000   
+    376. D(C  11,C  19,C  17,H  18)    180.0000         0.023155   
+    377. D(C  11,C  19,Fe  0,C   9)   -142.2883         0.010000   
+    378. D(C  11,C  19,Fe  0,C   7)    180.0000         0.010000   
+    379. D(C  11,C  19,Fe  0,C   3)    -60.5054         0.010000   
+    380. D(C  11,C  19,Fe  0,C   1)    -98.2171         0.010000   
+    -----------------------------------------------------------------
+
+Number of atoms                         .... 21
+Number of degrees of freedom            .... 380
+
+
+         *************************************************************
+         *                GEOMETRY OPTIMIZATION CYCLE   1            *
+         *************************************************************
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  Fe     0.000000    0.000000    0.000000
+  C      1.216431    0.000000    1.637650
+  H      2.296431    0.000000    1.637650
+  C      0.375898    1.156894    1.637650
+  H      0.709636    2.184035    1.637650
+  C     -0.984113    0.715000    1.637650
+  H     -1.857851    1.349808    1.637650
+  C     -0.984113   -0.715000    1.637650
+  H     -1.857851   -1.349808    1.637650
+  C      0.375898   -1.156894    1.637650
+  H      0.709636   -2.184035    1.637650
+  C      0.984113    0.715000   -1.637650
+  H      1.857851    1.349808   -1.637650
+  C     -0.375898    1.156894   -1.637650
+  H     -0.709636    2.184035   -1.637650
+  C     -1.216431    0.000000   -1.637650
+  H     -2.296431    0.000000   -1.637650
+  C     -0.375898   -1.156894   -1.637650
+  H     -0.709636   -2.184035   -1.637650
+  C      0.984113   -0.715000   -1.637650
+  H      1.857851   -1.349808   -1.637650
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB      ZA    FRAG     MASS         X           Y           Z
+   0 Fe   26.0000    0    55.850    0.000000    0.000000    0.000000
+   1 C     6.0000    0    12.011    2.298721    0.000000    3.094710
+   2 H     1.0000    0     1.008    4.339626    0.000000    3.094710
+   3 C     6.0000    0    12.011    0.710344    2.186213    3.094710
+   4 H     1.0000    0     1.008    1.341018    4.127228    3.094710
+   5 C     6.0000    0    12.011   -1.859704    1.351154    3.094710
+   6 H     1.0000    0     1.008   -3.510830    2.550767    3.094710
+   7 C     6.0000    0    12.011   -1.859704   -1.351154    3.094710
+   8 H     1.0000    0     1.008   -3.510830   -2.550767    3.094710
+   9 C     6.0000    0    12.011    0.710344   -2.186213    3.094710
+  10 H     1.0000    0     1.008    1.341018   -4.127228    3.094710
+  11 C     6.0000    0    12.011    1.859704    1.351154   -3.094710
+  12 H     1.0000    0     1.008    3.510830    2.550767   -3.094710
+  13 C     6.0000    0    12.011   -0.710344    2.186213   -3.094710
+  14 H     1.0000    0     1.008   -1.341018    4.127228   -3.094710
+  15 C     6.0000    0    12.011   -2.298721    0.000000   -3.094710
+  16 H     1.0000    0     1.008   -4.339626    0.000000   -3.094710
+  17 C     6.0000    0    12.011   -0.710344   -2.186213   -3.094710
+  18 H     1.0000    0     1.008   -1.341018   -4.127228   -3.094710
+  19 C     6.0000    0    12.011    1.859704   -1.351154   -3.094710
+  20 H     1.0000    0     1.008    3.510830   -2.550767   -3.094710
+
+--------------------------------
+INTERNAL COORDINATES (ANGSTROEM)
+--------------------------------
+ Fe     0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     2.040000465750     0.00000000     0.00000000
+ H      2   1   0     1.080000000000   126.60461730     0.00000000
+ C      2   1   3     1.429999808156    69.48269306   120.25271818
+ H      4   2   1     1.079999854873   126.00000724   238.99707389
+ C      4   2   1     1.430000079495   108.00002376    58.99707389
+ H      6   4   2     1.079999671068   126.00000583   180.00000085
+ C      6   4   2     1.430000000000   107.99998624     0.00000000
+ H      8   6   4     1.079999671068   126.00000793   180.00000000
+ C      2   1   3     1.429999808156    69.48269306   239.74728182
+ H     10   2   1     1.079999854873   126.00000724   121.00292611
+ C      1   2   3     2.040000225311   110.90280898   337.96443692
+ H     12   1   2     1.079999671068   126.60460821   337.96442462
+ C     12   1   2     1.430000079495    69.48269675   217.71170926
+ H     14  12   1     1.079999854873   125.99996900   121.00291717
+ C     14  12   1     1.429999808156   108.00002376   301.00291717
+ H     16  14  12     1.080000000000   126.00001000   180.00000121
+ C     16  14  12     1.429999808156   107.99997999     0.00000000
+ H     18  16  14     1.079999854873   126.00000724   180.00000000
+ C     12   1   2     1.430000000000    69.48270175    98.21714579
+ H     20  12   1     1.079999671068   126.00000793   238.99707971
+
+---------------------------
+INTERNAL COORDINATES (A.U.)
+---------------------------
+ Fe     0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     3.855042193340     0.00000000     0.00000000
+ H      2   1   0     2.040904224635   126.60461730     0.00000000
+ C      2   1   3     2.702308008974    69.48269306   120.25271818
+ H      4   2   1     2.040903950384   126.00000724   238.99707389
+ C      4   2   1     2.702308521732   108.00002376    58.99707389
+ H      6   4   2     2.040903603044   126.00000583   180.00000085
+ C      6   4   2     2.702308371507   107.99998624     0.00000000
+ H      8   6   4     2.040903603044   126.00000793   180.00000000
+ C      2   1   3     2.702308008974    69.48269306   239.74728182
+ H     10   2   1     2.040903950384   126.00000724   121.00292611
+ C      1   2   3     3.855041738975   110.90280898   337.96443692
+ H     12   1   2     2.040903603044   126.60460821   337.96442462
+ C     12   1   2     2.702308521732    69.48269675   217.71170926
+ H     14  12   1     2.040903950384   125.99996900   121.00291717
+ C     14  12   1     2.702308008974   108.00002376   301.00291717
+ H     16  14  12     2.040904224635   126.00001000   180.00000121
+ C     16  14  12     2.702308008974   107.99997999     0.00000000
+ H     18  16  14     2.040903950384   126.00000724   180.00000000
+ C     12   1   2     2.702308371507    69.48270175    98.21714579
+ H     20  12   1     2.040903603044   126.00000793   238.99707971
+
+---------------------
+BASIS SET INFORMATION
+---------------------
+There are 3 groups of distinct atoms
+
+ Group   1 Type Fe  : 14s9p5d1f contracted to 5s3p2d1f pattern {63311/531/41/1}
+ Group   2 Type C   : 7s4p1d contracted to 3s2p1d pattern {511/31/1}
+ Group   3 Type H   : 4s1p contracted to 2s1p pattern {31/1}
+
+Atom   0Fe   basis set group =>   1
+Atom   1C    basis set group =>   2
+Atom   2H    basis set group =>   3
+Atom   3C    basis set group =>   2
+Atom   4H    basis set group =>   3
+Atom   5C    basis set group =>   2
+Atom   6H    basis set group =>   3
+Atom   7C    basis set group =>   2
+Atom   8H    basis set group =>   3
+Atom   9C    basis set group =>   2
+Atom  10H    basis set group =>   3
+Atom  11C    basis set group =>   2
+Atom  12H    basis set group =>   3
+Atom  13C    basis set group =>   2
+Atom  14H    basis set group =>   3
+Atom  15C    basis set group =>   2
+Atom  16H    basis set group =>   3
+Atom  17C    basis set group =>   2
+Atom  18H    basis set group =>   3
+Atom  19C    basis set group =>   2
+Atom  20H    basis set group =>   3
+
+-------------------------
+BASIS SET IN INPUT FORMAT
+-------------------------
+
+ # Basis set for element : H 
+ NewGTO H 
+ S 3 
+   1      13.0107010000      0.0334854848
+   2       1.9622572000      0.2347218709
+   3       0.4445379600      0.8137702853
+ S 1 
+   1       0.1219496200      1.0000000000
+ P 1 
+   1       0.8000000000      1.0000000000
+  end;
+
+ # Basis set for element : C 
+ NewGTO C 
+ S 5 
+   1    1238.4016938000      0.0055173650
+   2     186.2900499200      0.0410888285
+   3      42.2511763460      0.1822538213
+   4      11.6765579320      0.4682845944
+   5       3.5930506482      0.4457581734
+ S 1 
+   1       0.4024514736      1.0000000000
+ S 1 
+   1       0.1309018267      1.0000000000
+ P 3 
+   1       9.4680970621      0.0568883320
+   2       2.0103545142      0.3129405934
+   3       0.5477100471      0.7606501651
+ P 1 
+   1       0.1526861379      1.0000000000
+ D 1 
+   1       0.8000000000      1.0000000000
+  end;
+
+ # Basis set for element : Fe
+ NewGTO Fe
+ S 6 
+   1   60923.6406430000      0.0017552243
+   2    9147.8893982000      0.0134490232
+   3    2081.3505927000      0.0666788746
+   4     587.5597706700      0.2317634855
+   5     191.0904399000      0.4694555025
+   6      65.7327301120      0.3596824938
+ S 3 
+   1     127.2589192800     -0.1072343184
+   2      14.8309130100      0.6297161633
+   3       6.0653307408      0.4447231790
+ S 3 
+   1      10.4499437100     -0.2169428919
+   2       1.7245228003      0.6945786741
+   3       0.7177217732      0.4329830889
+ S 1 
+   1       0.0914498283      1.0000000000
+ S 1 
+   1       0.0337066910      1.0000000000
+ P 5 
+   1     773.4375099500      0.0091440530
+   2     182.1514971400      0.0678875772
+   3      57.5472727580      0.2616797888
+   4      20.6149889350      0.5108804011
+   5       7.6348557890      0.3323547557
+ P 3 
+   1       3.8719327990      0.3319385910
+   2       1.4924724132      0.5553666556
+   3       0.5606128496      0.2310603420
+ D 4 
+   1      38.9681334190      0.0333359386
+   2      10.8000670780      0.1776621250
+   3       3.6136457999      0.4412817817
+   4       1.2129967888      0.5708920049
+ D 1 
+   1       0.3652439317      1.0000000000
+ P 1 
+   1       0.1349150000      1.0000000000
+ F 1 
+   1       1.5980000000      1.0000000000
+  end;
+
+---------------------------------
+AUXILIARY/J BASIS SET INFORMATION
+---------------------------------
+There are 3 groups of distinct atoms
+
+ Group   1 Type Fe  : 19s5p5d3f3g contracted to 8s5p5d2f3g pattern {121111111/11111/11111/21/111}
+ Group   2 Type C   : 12s5p4d2f1g contracted to 6s4p3d1f1g pattern {711111/2111/211/2/1}
+ Group   3 Type H   : 5s2p1d contracted to 3s1p1d pattern {311/2/1}
+
+Atom   0Fe   basis set group =>   1
+Atom   1C    basis set group =>   2
+Atom   2H    basis set group =>   3
+Atom   3C    basis set group =>   2
+Atom   4H    basis set group =>   3
+Atom   5C    basis set group =>   2
+Atom   6H    basis set group =>   3
+Atom   7C    basis set group =>   2
+Atom   8H    basis set group =>   3
+Atom   9C    basis set group =>   2
+Atom  10H    basis set group =>   3
+Atom  11C    basis set group =>   2
+Atom  12H    basis set group =>   3
+Atom  13C    basis set group =>   2
+Atom  14H    basis set group =>   3
+Atom  15C    basis set group =>   2
+Atom  16H    basis set group =>   3
+Atom  17C    basis set group =>   2
+Atom  18H    basis set group =>   3
+Atom  19C    basis set group =>   2
+Atom  20H    basis set group =>   3
+
+-------------------------------------
+AUXILIARY/J BASIS SET IN INPUT FORMAT
+-------------------------------------
+
+ # Auxiliary/J basis set for element : H 
+ NewAuxJGTO H 
+ S 3 
+   1      15.6752927000      0.1007184237
+   2       3.6063578000      0.3404257499
+   3       1.2080016000      0.6491996172
+ S 1 
+   1       0.4726794000      1.0000000000
+ S 1 
+   1       0.2018100000      1.0000000000
+ P 2 
+   1       2.0281365000      0.5596620919
+   2       0.5358730000      0.5596620919
+ D 1 
+   1       2.2165124000      1.0000000000
+  end;
+
+ # Auxiliary/J basis set for element : C 
+ NewAuxJGTO C 
+ S 7 
+   1    1861.0916331000      0.0134602335
+   2     642.9939764000      0.0299160374
+   3     235.1105725000      0.1008649584
+   4      90.7028894000      0.2370970548
+   5      36.7794552000      0.3924037254
+   6      15.6046273000      0.3195862154
+   7       6.8907294000      0.0530104441
+ S 1 
+   1       3.1478850000     -1.0000000000
+ S 1 
+   1       1.4777287000      1.0000000000
+ S 1 
+   1       0.7076466000      1.0000000000
+ S 1 
+   1       0.3430122000      1.0000000000
+ S 1 
+   1       0.1669453000      1.0000000000
+ P 2 
+   1      13.5472892000     -0.6769313712
+   2       5.4669419000     -0.3779500978
+ P 1 
+   1       2.1751721000      1.0000000000
+ P 1 
+   1       0.8582194000      1.0000000000
+ P 1 
+   1       0.3376720000      1.0000000000
+ D 2 
+   1       5.9287253000     -0.3533329857
+   2       1.9809209000     -0.7456525731
+ D 1 
+   1       0.8055417000     -1.0000000000
+ D 1 
+   1       0.3531244000     -1.0000000000
+ F 2 
+   1       1.6755626000      0.6311076882
+   2       0.5997536000      0.4968166032
+ G 1 
+   1       1.0024600000     -1.0000000000
+  end;
+
+ # Auxiliary/J basis set for element : Fe
+ NewAuxJGTO Fe
+ S 12 
+   1   22231.1675350000      0.0250262146
+   2   10088.6252560000      0.0090899755
+   3    4961.4420234000      0.0781781298
+   4    2333.9778892000      0.1167864369
+   5    1195.0581566000      0.2227976116
+   6     605.7548994000      0.2815212456
+   7     312.9849847000      0.2200578063
+   8     146.2270422000     -0.0017039612
+   9      73.1574429000     -0.0245781626
+  10      37.1905224000      0.2669577850
+  11      18.7270618000      0.1823680241
+  12       9.8648356000     -0.0827431303
+ S 1 
+   1       4.9921254000      1.0000000000
+ S 1 
+   1       2.5312760000      1.0000000000
+ S 1 
+   1       1.2321766000      1.0000000000
+ S 1 
+   1       0.6265715000      1.0000000000
+ S 1 
+   1       0.3212932000      1.0000000000
+ S 1 
+   1       0.1627967000      1.0000000000
+ S 1 
+   1       0.0808724000      1.0000000000
+ P 1 
+   1      19.0489263000     -1.0000000000
+ P 1 
+   1       5.1364325000     -1.0000000000
+ P 1 
+   1       1.3971534000      1.0000000000
+ P 1 
+   1       0.3820476000     -1.0000000000
+ P 1 
+   1       0.1046543000      1.0000000000
+ D 1 
+   1      13.4494385000     -1.0000000000
+ D 1 
+   1       4.6650265000     -1.0000000000
+ D 1 
+   1       1.5953692000     -1.0000000000
+ D 1 
+   1       0.5410331000     -1.0000000000
+ D 1 
+   1       0.1829694000      1.0000000000
+ F 2 
+   1       4.4300720000     -0.9315439665
+   2       0.6208564000      0.5301725327
+ F 1 
+   1       0.0884909000     -1.0000000000
+ G 1 
+   1      11.9744409000     -1.0000000000
+ G 1 
+   1       3.6312678000     -1.0000000000
+ G 1 
+   1       1.0943052000     -1.0000000000
+  end;
+
+
+
+           ************************************************************
+           *        Program running with 8 parallel MPI-processes     *
+           *              working on a common directory               *
+           ************************************************************
+------------------------------------------------------------------------------
+                             ORCA STARTUP CALCULATIONS
+                           -- RI-GTO INTEGRALS CHOSEN --
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+                   ___                                                        
+                  /   \      - P O W E R E D   B Y -                         
+                 /     \                                                     
+                 |  |  |   _    _      __       _____    __    __             
+                 |  |  |  | |  | |    /  \     |  _  \  |  |  /  |          
+                  \  \/   | |  | |   /    \    | | | |  |  | /  /          
+                 / \  \   | |__| |  /  /\  \   | |_| |  |  |/  /          
+                |  |  |   |  __  | /  /__\  \  |    /   |      \           
+                |  |  |   | |  | | |   __   |  |    \   |  |\   \          
+                \     /   | |  | | |  |  |  |  | |\  \  |  | \   \       
+                 \___/    |_|  |_| |__|  |__|  |_| \__\ |__|  \__/        
+                                                                              
+                      - O R C A' S   B I G   F R I E N D -                    
+                                      &                                       
+                       - I N T E G R A L  F E E D E R -                       
+                                                                              
+ v1 FN, 2020, v2 2021, v3 2022-2024                                           
+------------------------------------------------------------------------------
+
+
+----------------------
+SHARK INTEGRAL PACKAGE
+----------------------
+
+Number of atoms                             ...     21
+Number of basis functions                   ...    221
+Number of shells                            ...    101
+Maximum angular momentum                    ...      3
+Integral batch strategy                     ... SHARK/LIBINT Hybrid
+RI-J (if used) integral strategy            ... SPLIT-RIJ (Revised 2003 algorithm where possible)
+Printlevel                                  ...      1
+Contraction scheme used                     ... SEGMENTED contraction
+Prescreening option                         ... SCHWARTZ
+   Thresh                                   ... 2.500e-11
+   Tcut                                     ... 2.500e-12
+   Tpresel                                  ... 2.500e-12 
+Coulomb Range Separation                    ... NOT USED
+Exchange Range Separation                   ... NOT USED
+Multipole approximations                    ... NOT USED
+Finite Nucleus Model                        ... NOT USED
+CABS basis                                  ... NOT available
+Auxiliary Coulomb fitting basis             ... AVAILABLE
+   # of basis functions in Aux-J            ...    689
+   # of shells in Aux-J                     ...    223
+   Maximum angular momentum in Aux-J        ...      4
+Auxiliary J/K fitting basis                 ... NOT available
+Auxiliary Correlation fitting basis         ... NOT available
+Auxiliary 'external' fitting basis          ... NOT available
+
+Checking pre-screening integrals            ... done (  0.0 sec) Dimension = 101
+   => SHARK Basis and OBASIS are compatible. Storing Pre-screening
+Shell pair information
+Shell pair cut-off parameter TPreSel        ...   2.5e-12
+Total number of shell pairs                 ...      5151
+Shell pairs after pre-screening             ...      4931
+Total number of primitive shell pairs       ...     20100
+Primitive shell pairs kept                  ...     13820
+          la=0 lb=0:   1455 shell pairs
+          la=1 lb=0:   1735 shell pairs
+          la=1 lb=1:    546 shell pairs
+          la=2 lb=0:    630 shell pairs
+          la=2 lb=1:    386 shell pairs
+          la=2 lb=2:     78 shell pairs
+          la=3 lb=0:     55 shell pairs
+          la=3 lb=1:     33 shell pairs
+          la=3 lb=2:     12 shell pairs
+          la=3 lb=3:      1 shell pairs
+
+Checking whether 4 symmetric matrices of dimension 221 fit in memory
+:Max Core in MB      =   4096.00
+ MB in use           =      9.93
+ MB left             =   4086.07
+ MB needed           =      0.75
+ Data fit in memory  = YES
+Calculating RI/J V-Matrix + Cholesky decomp.... done (  0.0 sec)
+Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=    920.453056528221 Eh
+
+Diagonalization of the overlap matrix:
+Smallest eigenvalue                        ... 6.948e-04
+Time for diagonalization                   ...    0.004 sec
+Threshold for overlap eigenvalues          ... 1.000e-07
+Number of eigenvalues below threshold      ... 0
+Time for construction of square roots      ...    0.002 sec
+Total time needed                          ...    0.007 sec
+
+-------------------
+DFT GRID GENERATION
+-------------------
+
+General Integration Accuracy     IntAcc      ... 4.388
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 4 (Lebedev-302)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... off
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+Core-polarized basis detected: some atoms will have their core
+                               angular grid increased.
+
+Total number of grid points                  ...   101978
+Total number of batches                      ...     1604
+Average number of points per batch           ...       63
+Average number of grid points per atom       ...     4856
+
+--------------------
+COSX GRID GENERATION
+--------------------
+
+GRIDX 1
+-------
+General Integration Accuracy     IntAcc      ... 3.816
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 1 (Lebedev-50)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+Core-polarized basis detected: some atoms will have their core
+                               angular grid increased.
+
+Total number of grid points                  ...    17052
+Total number of batches                      ...      141
+Average number of points per batch           ...      120
+Average number of grid points per atom       ...      812
+UseSFitting                                  ... on
+
+GRIDX 2
+-------
+General Integration Accuracy     IntAcc      ... 4.020
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 2 (Lebedev-110)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+Core-polarized basis detected: some atoms will have their core
+                               angular grid increased.
+
+Total number of grid points                  ...    30468
+Total number of batches                      ...      244
+Average number of points per batch           ...      124
+Average number of grid points per atom       ...     1451
+UseSFitting                                  ... on
+
+GRIDX 3
+-------
+General Integration Accuracy     IntAcc      ... 4.338
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 3 (Lebedev-194)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... mBecke (2022)
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+Angular grids for H and He will be reduced by one unit
+Core-polarized basis detected: some atoms will have their core
+                               angular grid increased.
+
+
+ORCA finished by error termination in Startup
+Calling Command: mpirun -np 8  /home/conn/orca/orca_startup_mpi ferrocen.int.tmp ferrocen 
+[file orca_tools/qcmsg.cpp, line 394]: 
+  .... aborting the run
+

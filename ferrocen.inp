@@ -1,0 +1,3 @@
+! B3LYP D3BJ TightOPT TightSCF opt freq printmos largeprint PAL8
+
+*xyzfile 0 1 ferrocen.xyz
